@@ -63,6 +63,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp036（linear_trees） | 2026-11-04 | 同じ特徴量の木の 11 メンバーの重み付き平均 | 0.41642 | 未提出 | `output/exp036/submission_linear_trees.csv` |
 | exp036（lgb_trees） | 2026-11-04 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41678 | 未提出 | `output/exp036/submission_lgb_trees.csv` |
 | exp037 | 2026-12-01 | DeBERTa（mxbai-rerank）の base と large の短い比較（学習 8,000 ペア・1 エポック、fold 0 で評価） | base 0.44945 / large 0.46649（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) |
+| exp038 | 2026-12-01 | 素の DeBERTa-v3（microsoft/deberta-v3-base・large）で exp037 と同じ短い比較 | base 0.46493 / large 0.45298（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) `-Exp exp038` |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -2569,3 +2570,31 @@ exp029・exp030 で使っている DeBERTa（mxbai-rerank-base-v1、1.8 億パ�
 
 - この条件では、large は base より単独の RMSE が 0.017 悪い。予測の幅が狭く（標準偏差 0.135 vs 0.160）、短い学習ではまだ十分に学びきれていないように見える
 - 大きいモデルは、250 ステップという短い学習や、この学習率（2e-5）では力を出せていない可能性がある。DeBERTa-v3-large は学習率に敏感で、もっと長い学習が必要とも言われる。今の結果だけでは「large は効かない」とまでは言えない
+
+## exp038：素の DeBERTa-v3 の base と large の短い比較
+
+### 目的
+
+exp037 の large（mxbai-rerank-large-v1）は、中身は DeBERTa-v3-large だが、mixedbread がリランカーとして学習したもの。素の `microsoft/deberta-v3-large` なら large の強みが出るかを確かめる。参考に素の `microsoft/deberta-v3-base` も回す。
+
+### 方法
+
+- exp037 と同じデータ・同じ設定（学習 8,000 ペア・1 エポック、検索語 × タイトル、学習率 2e-5、バッチ 16 × 2、bf16、8bit 版の AdamW、勾配チェックポイント）。評価は fold 0 の全部
+- 素のモデルには関連度を出す層がないので、最後の 1 出力の層はランダムな初期値から学習する
+- 実行：`powershell -NoProfile -ExecutionPolicy Bypass -File exp\exp037_size_check.ps1 -Exp exp038 -Models microsoft/deberta-v3-base,microsoft/deberta-v3-large`（スクリプトをモデルを引数で選べる形にした。Windows PowerShell 5.1 は BOM なしの UTF-8 を Shift-JIS として読むので、スクリプトは BOM 付きで保存する）
+
+### 結果（exp037 と合わせて）
+
+| モデル | パラメータ数 | 単独の RMSE | 相関 | 予測の標準偏差 | 200 ステップの損失 | 時間 |
+|---|---|---|---|---|---|---|
+| mxbai-rerank-base-v1（exp037） | 1.8 億 | **0.44945** | **0.570** | 0.160 | 1.2328 | 1.3 分 |
+| mxbai-rerank-large-v1（exp037） | 4.4 億 | 0.46649 | 0.514 | 0.135 | 1.2253 | 3.7 分 |
+| 素の deberta-v3-base | 1.8 億 | 0.46493 | 0.532 | 0.135 | 1.2009 | 1.8 分 |
+| 素の deberta-v3-large | 4.4 億 | 0.45298 | 0.561 | 0.149 | **1.1872** | 4.3 分 |
+
+### 考察
+
+- 素のモデルどうしでは、large が base より 0.012 良い。大きさの効果ははっきり出た
+- それでも、この短い学習では mxbai-rerank-base-v1 が最も良い（素の large より 0.0035 良い）。リランカーとしての事前学習が、少ないデータ・短い学習では効いている
+- mxbai の large だけが、大きくしたのに悪くなった。この条件では mxbai-rerank-large-v1 は相性が悪い
+- 素の large は学習の損失が最も低く、予測の幅もまだ狭い（0.149）。データを全部使って 2 エポック学習する本番の条件では、差が縮まるか逆転する可能性がある

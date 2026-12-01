@@ -1,0 +1,13 @@
+﻿=== microsoft/deberta-v3-base start 12/01/2026 21:29:14
+device=NVIDIA GeForce RTX 5070 Laptop GPU fold=0 train=8000 valid=14814 test=100
+trainable params: 184M / 184M
+step 200/250 epoch 0.80 loss 1.2009 elapsed 0.8min eta 0.2min
+fold 0: done, standalone rmse=0.46493 pred_std=0.1348 pearson=0.5319 gpu_mem_peak=2.1GB
+=== microsoft/deberta-v3-base end, elapsed 1.8 min
+=== microsoft/deberta-v3-large start 12/01/2026 21:31:01
+device=NVIDIA GeForce RTX 5070 Laptop GPU fold=0 train=8000 valid=14814 test=100
+trainable params: 435M / 435M
+step 200/250 epoch 0.80 loss 1.1872 elapsed 1.6min eta 0.4min
+fold 0: done, standalone rmse=0.45298 pred_std=0.1492 pearson=0.5610 gpu_mem_peak=4.8GB
+=== microsoft/deberta-v3-large end, elapsed 4.3 min
+=== all done
