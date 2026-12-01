@@ -1,0 +1,14 @@
+train=8000 valid=14814 test=100 -> data\processed\exp037_size_check\input.json
+=== base start 12/01/2026 20:42:24
+device=NVIDIA GeForce RTX 5070 Laptop GPU fold=0 train=8000 valid=14814 test=100
+trainable params: 184M / 184M
+step 200/250 epoch 0.80 loss 1.2328 elapsed 0.8min eta 0.2min
+fold 0: done, standalone rmse=0.44945 pred_std=0.1596 pearson=0.5703 gpu_mem_peak=2.1GB
+=== base end, elapsed 1.3 min
+=== large start 12/01/2026 20:43:42
+device=NVIDIA GeForce RTX 5070 Laptop GPU fold=0 train=8000 valid=14814 test=100
+trainable params: 435M / 435M
+step 200/250 epoch 0.80 loss 1.2253 elapsed 1.5min eta 0.4min
+fold 0: done, standalone rmse=0.46649 pred_std=0.1346 pearson=0.5144 gpu_mem_peak=4.8GB
+=== large end, elapsed 3.7 min
+=== all done

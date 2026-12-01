@@ -62,6 +62,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp036（単体） | 2026-11-04 | exp035 に商品単位の特徴量 6 列（行数・属性数・説明文の長さ・商品ごとのスコアの平均など）を加えた LightGBM 単体 | 0.41627 | 未提出 | `output/exp036/submission_all.csv` |
 | exp036（linear_trees） | 2026-11-04 | 同じ特徴量の木の 11 メンバーの重み付き平均 | 0.41642 | 未提出 | `output/exp036/submission_linear_trees.csv` |
 | exp036（lgb_trees） | 2026-11-04 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41678 | 未提出 | `output/exp036/submission_lgb_trees.csv` |
+| exp037 | 2026-12-01 | DeBERTa（mxbai-rerank）の base と large の短い比較（学習 8,000 ペア・1 エポック、fold 0 で評価） | base 0.44945 / large 0.46649（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -2539,3 +2540,32 @@ product_uid による補正は、train より新しい商品には train で最�
 
 - CV の改善は 0.0001〜0.0002 と小さい。新しい商品の予測は、むしろわずかに上がった（prod_ft_mean が高い商品なので、予測が上がる方向に働く）
 - 2 段目で product_uid を使う効果は CV ではほぼなくなった（lgb_trees 0.41678、lgb_nouid_trees 0.41686）
+
+## exp037：DeBERTa の base と large の短い比較
+
+### 目的
+
+exp029・exp030 で使っている DeBERTa（mxbai-rerank-base-v1、1.8 億パラメータ）を large 版（mxbai-rerank-large-v1、4.4 億パラメータ）にすると、ファインチューニングしたモデル単独の精度がどれだけ上がるかを、同じ条件の短い学習で確かめる。
+
+### 方法
+
+- データ（[exp/exp037_make_subset.py](exp/exp037_make_subset.py)）：exp030 と同じ入力（検索語 × タイトル）。学習は fold 0 以外から無作為に選んだ 8,000 ペア（seed 42）、評価は fold 0 の全部（14,814 ペア）
+- 学習（[exp/exp037_size_check.ps1](exp/exp037_size_check.ps1)）：base と large を同じ設定で学習する。1 エポック（250 ステップ）、学習率 2e-5、ウォームアップ 1 割、バッチ 16 × 勾配を 2 回ためる、最大 128 トークン、bf16、8bit 版の AdamW、勾配チェックポイント。環境は `.venv-deberta`（transformers 4.49）
+- 8bit 版の AdamW と勾配チェックポイントは、large を 8GB の GPU に載せるための設定。条件をそろえるため base にも使った
+- 準備：Windows の Smart App Control が、python が読み込む署名のない DLL（torch、safetensors、scipy など）をブロックしてライブラリを読み込めなくなっていた。Smart App Control をオフにして解決した
+
+### 結果
+
+| モデル | パラメータ数 | 単独の RMSE | 相関 | 予測の標準偏差 | GPU メモリ | 時間 |
+|---|---|---|---|---|---|---|
+| mxbai-rerank-base-v1 | 1.8 億 | **0.44945** | **0.570** | 0.160 | 2.1GB | 1.3 分 |
+| mxbai-rerank-large-v1 | 4.4 億 | 0.46649 | 0.514 | 0.135 | 4.8GB | 3.7 分 |
+
+- 200 ステップ時点の学習の損失はほぼ同じ（base 1.2328、large 1.2253）
+- large は 8bit 版の AdamW と勾配チェックポイントで 4.8GB に収まり、NaN にもならなかった。学習時間は base の約 2.8 倍
+- （参考）exp029 の確認では、base は通常の AdamW・勾配チェックポイントなしで 0.4450 だった（学習に使った 8,000 ペアが同じかは不明）
+
+### 考察
+
+- この条件では、large は base より単独の RMSE が 0.017 悪い。予測の幅が狭く（標準偏差 0.135 vs 0.160）、短い学習ではまだ十分に学びきれていないように見える
+- 大きいモデルは、250 ステップという短い学習や、この学習率（2e-5）では力を出せていない可能性がある。DeBERTa-v3-large は学習率に敏感で、もっと長い学習が必要とも言われる。今の結果だけでは「large は効かない」とまでは言えない
