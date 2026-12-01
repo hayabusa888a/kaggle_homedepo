@@ -1,0 +1,221 @@
+"""exp039：LLM（Qwen3）+ LoRA の回帰モデルを 1 つの fold について学習し、その fold（学習に使っていない行）と test を予測する。
+
+メンターの設定に合わせる：
+- 入力：Search query / Product title / Brand / Description と、末尾の問いかけ文を 1 つのテキストにする（最大 256 トークン）。
+  長い分は説明文の後ろから切り捨て、問いかけ文は必ず残す
+- モデル：Qwen3 の本体（言語モデルの出力層なし）。最後のトークンの内部表現を線形層に通してスコアを 1 つ出す。
+  線形層の初期値は重み 0・バイアスを train の平均の関連度にする（最初の予測が平均から始まる）
+- 学習：本体の重みは固定し、LoRA（r=16、alpha=32、attention と MLP の全線形層）と線形層だけを学習する。
+  損失は MSE、学習率は LoRA 5e-5・線形層 1e-4、1 エポック、warmup 5%、bf16、勾配チェックポイント、バッチ 8 × 2
+fold は、ほかのモデルと同じ（元の検索語で分けた GroupKFold、5 fold。保存済みの入力ファイルから読む）。
+
+GPU 用の仮想環境で実行する：
+    .venv-gpu/Scripts/python.exe exp/exp039_llm_reg.py --model Qwen/Qwen3-1.7B --fold 0 --out-dir data/processed/llm_qwen3_1.7b
+出力：<out-dir>/oof_fold{k}.npy（fold k の行の予測、train の行の順。関連度 1〜3 の尺度）、
+      <out-dir>/test_fold{k}.npy（test の全行の予測、test.csv の行の順）、<out-dir>/lora_fold{k}/（LoRA と線形層の重み）
+"""
+import argparse
+import json
+import math
+import random
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+from peft import LoraConfig, get_peft_model
+from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
+
+INPUT_DIR = Path(__file__).resolve().parents[1] / "input"
+ENCODING = "ISO-8859-1"
+FOLD_SOURCE = INPUT_DIR.parent / "data" / "processed" / "ft_ce_bge_base_title_desc" / "input.json"
+QUESTION = "\nHow relevant is the product to the search query?"
+LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+
+def load_frames():
+    """train / test に説明文とブランド名を付けて返す。ブランド名は attributes.csv の MFG Brand Name（"Unbranded" は空にする）"""
+    train = pd.read_csv(INPUT_DIR / "train.csv", encoding=ENCODING)
+    test = pd.read_csv(INPUT_DIR / "test.csv", encoding=ENCODING)
+    desc = pd.read_csv(INPUT_DIR / "product_descriptions.csv", encoding=ENCODING).set_index("product_uid")["product_description"]
+    attr = pd.read_csv(INPUT_DIR / "attributes.csv", encoding=ENCODING)
+    brand = attr.loc[attr["name"] == "MFG Brand Name", ["product_uid", "value"]].dropna()
+    brand = brand[brand["value"].str.strip().str.lower() != "unbranded"]
+    brand = brand.astype({"product_uid": int}).drop_duplicates("product_uid").set_index("product_uid")["value"]
+    for df in (train, test):
+        df["desc"] = df["product_uid"].map(desc).fillna("")
+        df["brand"] = df["product_uid"].map(brand).fillna("")
+    return train, test
+
+
+def fold_ids(train: pd.DataFrame) -> np.ndarray:
+    """ほかのモデルと同じ fold 番号を、保存済みの入力ファイルから読む。
+    元の検索語の GroupKFold（5 fold）だが、scikit-learn 1.9 では GroupKFold の分け方が変わり、
+    GPU 用の環境（1.9.1）で計算し直すと、メインの環境（1.8.0）で作った fold と 2 割しか一致しないため"""
+    data = json.loads(FOLD_SOURCE.read_text(encoding="utf-8"))["train"]
+    assert len(data) == len(train) and all(t == r[1].split(". ", 1)[0] or r[1].startswith(t)
+                                           for t, r in zip(train["product_title"], data)), "row order mismatch"
+    return np.array([r[3] for r in data])
+
+
+def encode(df: pd.DataFrame, tokenizer, max_length: int) -> list[list[int]]:
+    """1 行ごとにトークン列を作る。説明文だけを、全体が max_length に収まるよう後ろから切り詰める"""
+    heads = ("Search query: " + df["search_term"] + "\nProduct title: " + df["product_title"]
+             + "\nBrand: " + df["brand"] + "\nDescription: ").tolist()
+    head_ids = tokenizer(heads, add_special_tokens=False)["input_ids"]
+    tail_ids = tokenizer(QUESTION, add_special_tokens=False)["input_ids"]
+    # 説明文は商品ごとに 1 回だけトークン化する（長い説明文は先に文字数で切っておく）
+    uniq = df["desc"].drop_duplicates()
+    uniq_ids = dict(zip(uniq, tokenizer([d[:3000] for d in uniq], add_special_tokens=False)["input_ids"]))
+    out = []
+    for h, d in zip(head_ids, df["desc"]):
+        budget = max_length - len(tail_ids) - len(h)
+        if budget < 0:  # 検索語とタイトルだけで長すぎる場合（まれ）は、先頭部分を切る
+            out.append(h[: max_length - len(tail_ids)] + tail_ids)
+        else:
+            out.append(h + uniq_ids[d][:budget] + tail_ids)
+    return out
+
+
+def collate(seqs: list[list[int]], pad_id: int):
+    """右詰めでパディングし、(input_ids, attention_mask, 最後のトークンの位置) を返す"""
+    n = max(len(s) for s in seqs)
+    ids = torch.full((len(seqs), n), pad_id, dtype=torch.long)
+    mask = torch.zeros((len(seqs), n), dtype=torch.long)
+    for i, s in enumerate(seqs):
+        ids[i, : len(s)] = torch.tensor(s)
+        mask[i, : len(s)] = 1
+    return ids.cuda(), mask.cuda(), torch.tensor([len(s) - 1 for s in seqs]).cuda()
+
+
+def score(model, head, ids, mask, last):
+    hidden = model(input_ids=ids, attention_mask=mask).last_hidden_state
+    return head(hidden[torch.arange(len(last), device=ids.device), last].float()).squeeze(-1)
+
+
+@torch.no_grad()
+def predict(model, head, seqs, pad_id, batch_size, label=""):
+    """長さ順に並べてまとめて予測し、元の順に戻す"""
+    order = np.argsort([-len(s) for s in seqs])
+    out = np.zeros(len(seqs), dtype=np.float32)
+    t0 = time.time()
+    for b, start in enumerate(range(0, len(seqs), batch_size)):
+        idx = order[start : start + batch_size]
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            out[idx] = score(model, head, *collate([seqs[i] for i in idx], pad_id)).float().cpu().numpy()
+        if b % 500 == 0 and b:
+            done = start + len(idx)
+            print(f"predict {label} {done}/{len(seqs)} elapsed {(time.time() - t0) / 60:.1f}min "
+                  f"eta {(time.time() - t0) / done * (len(seqs) - done) / 60:.1f}min", flush=True)
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--model", default="Qwen/Qwen3-1.7B")
+    p.add_argument("--fold", type=int, required=True)
+    p.add_argument("--out-dir", required=True)
+    p.add_argument("--max-length", type=int, default=256)
+    p.add_argument("--batch-size", type=int, default=8)
+    p.add_argument("--grad-accum", type=int, default=2)
+    p.add_argument("--predict-batch-size", type=int, default=32)
+    p.add_argument("--epochs", type=float, default=1)
+    p.add_argument("--lr", type=float, default=5e-5, help="LoRA の学習率")
+    p.add_argument("--head-lr", type=float, default=1e-4, help="線形層の学習率")
+    p.add_argument("--warmup-ratio", type=float, default=0.05)
+    p.add_argument("--lora-r", type=int, default=16)
+    p.add_argument("--lora-alpha", type=int, default=32)
+    p.add_argument("--lora-dropout", type=float, default=0.05)
+    p.add_argument("--seed", type=int, default=42)
+    # 動作確認用：学習のステップ数と、予測する行数を減らす
+    p.add_argument("--max-steps", type=int, default=None)
+    p.add_argument("--limit-predict", type=int, default=None)
+    args = p.parse_args()
+
+    random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
+    out_dir = Path(args.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
+    oof_path, test_path = out_dir / f"oof_fold{args.fold}.npy", out_dir / f"test_fold{args.fold}.npy"
+    if oof_path.exists() and test_path.exists():
+        print(f"fold {args.fold}: cached", flush=True)
+        return
+
+    train, test = load_frames()
+    folds = fold_ids(train)
+    tr_idx, va_idx = np.where(folds != args.fold)[0], np.where(folds == args.fold)[0]
+    tokenizer = AutoTokenizer.from_pretrained(args.model)
+    pad_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id
+    t0 = time.time()
+    tr_seqs, te_seqs = encode(train, tokenizer, args.max_length), encode(test, tokenizer, args.max_length)
+    lens = np.array([len(s) for s in tr_seqs])
+    print(f"device={torch.cuda.get_device_name(0)} fold={args.fold} train={len(tr_idx)} valid={len(va_idx)} "
+          f"test={len(te_seqs)} tokens mean={lens.mean():.0f} max={lens.max()} at_limit={(lens == args.max_length).mean():.1%} "
+          f"(tokenize {time.time() - t0:.0f}s)", flush=True)
+    y = train["relevance"].to_numpy(dtype=np.float32)
+
+    base = AutoModel.from_pretrained(args.model, dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
+    base.config.use_cache = False
+    base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    base.enable_input_require_grads()
+    model = get_peft_model(base, LoraConfig(r=args.lora_r, lora_alpha=args.lora_alpha, lora_dropout=args.lora_dropout,
+                                            target_modules=LORA_TARGETS))
+    head = torch.nn.Linear(base.config.hidden_size, 1).cuda()
+    torch.nn.init.zeros_(head.weight)
+    torch.nn.init.constant_(head.bias, float(y[tr_idx].mean()))
+    lora_params = [p for p in model.parameters() if p.requires_grad]
+    print(f"trainable params: lora {sum(p.numel() for p in lora_params) / 1e6:.1f}M + head "
+          f"{sum(p.numel() for p in head.parameters())} / base {sum(p.numel() for p in base.parameters()) / 1e6:.0f}M", flush=True)
+
+    steps_per_epoch = math.ceil(len(tr_idx) / (args.batch_size * args.grad_accum))
+    total = args.max_steps or int(steps_per_epoch * args.epochs)
+    opt = torch.optim.AdamW([{"params": lora_params, "lr": args.lr}, {"params": head.parameters(), "lr": args.head_lr}],
+                            weight_decay=0.0)
+    sched = get_linear_schedule_with_warmup(opt, int(total * args.warmup_ratio), total)
+
+    model.train()
+    rng = np.random.default_rng(args.seed)
+    # 最後のステップでは、バッチ × 勾配をためる回数 × ステップ数が学習の行数を少し超えるので、並べ順を 1 周分多めに用意する
+    order = np.concatenate([rng.permutation(tr_idx) for _ in range(math.ceil(args.epochs) + 1)])
+    step, micro, run_loss, run_n, t0 = 0, 0, 0.0, 0, time.time()
+    while step < total:
+        idx = order[micro * args.batch_size : (micro + 1) * args.batch_size]
+        micro += 1
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            pred = score(model, head, *collate([tr_seqs[i] for i in idx], pad_id))
+        loss = torch.nn.functional.mse_loss(pred.float(), torch.from_numpy(y[idx]).cuda())
+        (loss / args.grad_accum).backward()
+        run_loss += loss.item(); run_n += 1
+        if micro % args.grad_accum == 0:
+            torch.nn.utils.clip_grad_norm_(lora_params + list(head.parameters()), 1.0)
+            opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
+            step += 1
+            if step % 100 == 0 or step == total:
+                el = time.time() - t0
+                print(f"step {step}/{total} loss(mse) {run_loss / run_n:.4f} rmse {math.sqrt(run_loss / run_n):.4f} "
+                      f"elapsed {el / 60:.1f}min eta {el / step * (total - step) / 60:.1f}min "
+                      f"gpu_mem_peak={torch.cuda.max_memory_allocated() / 2**30:.1f}GB", flush=True)
+                run_loss, run_n = 0.0, 0
+
+    adapter_dir = out_dir / f"lora_fold{args.fold}"
+    model.save_pretrained(adapter_dir)
+    torch.save(head.state_dict(), adapter_dir / "head.pt")
+    model.eval()
+    model = model.merge_and_unload()  # 予測の前に LoRA を本体に統合して速くする
+    model.gradient_checkpointing_disable()
+    torch.cuda.empty_cache()
+
+    lim = args.limit_predict
+    va_pred = predict(model, head, [tr_seqs[i] for i in va_idx[:lim]], pad_id, args.predict_batch_size, "valid")
+    va_rmse = float(np.sqrt(np.mean((np.clip(va_pred, 1, 3) - y[va_idx[:lim]]) ** 2)))
+    print(f"fold {args.fold}: valid rmse={va_rmse:.5f} (clip 1-3) pred_mean={va_pred.mean():.3f} pred_std={va_pred.std():.4f} "
+          f"pearson={np.corrcoef(va_pred, y[va_idx[:lim]])[0, 1]:.4f}", flush=True)
+    te_pred = predict(model, head, te_seqs[:lim], pad_id, args.predict_batch_size, "test")
+    if lim is None:
+        np.save(oof_path, va_pred)
+        np.save(test_path, te_pred)
+    print(f"fold {args.fold}: done, valid rmse={va_rmse:.5f} test_mean={te_pred.mean():.3f} "
+          f"total {(time.time() - t0) / 60:.1f}min gpu_mem_peak={torch.cuda.max_memory_allocated() / 2**30:.1f}GB", flush=True)
+
+
+if __name__ == "__main__":
+    main()

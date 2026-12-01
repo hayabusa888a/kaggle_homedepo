@@ -64,6 +64,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp036（lgb_trees） | 2026-11-04 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41678 | 未提出 | `output/exp036/submission_lgb_trees.csv` |
 | exp037 | 2026-12-01 | DeBERTa（mxbai-rerank）の base と large の短い比較（学習 8,000 ペア・1 エポック、fold 0 で評価） | base 0.44945 / large 0.46649（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) |
 | exp038 | 2026-12-01 | 素の DeBERTa-v3（microsoft/deberta-v3-base・large）で exp037 と同じ短い比較 | base 0.46493 / large 0.45298（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) `-Exp exp038` |
+| exp039 | 2026-12-02 | LLM（Qwen3-1.7B + LoRA）の回帰（メンターの設定）。fold 0 のみ（fold 1〜4 は実行中） | fold 0 単独 0.42395 | — | [exp/exp039_llm_reg.py](exp/exp039_llm_reg.py) |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -2598,3 +2599,47 @@ exp037 の large（mxbai-rerank-large-v1）は、中身は DeBERTa-v3-large だ�
 - それでも、この短い学習では mxbai-rerank-base-v1 が最も良い（素の large より 0.0035 良い）。リランカーとしての事前学習が、少ないデータ・短い学習では効いている
 - mxbai の large だけが、大きくしたのに悪くなった。この条件では mxbai-rerank-large-v1 は相性が悪い
 - 素の large は学習の損失が最も低く、予測の幅もまだ狭い（0.149）。データを全部使って 2 エポック学習する本番の条件では、差が縮まるか逆転する可能性がある
+
+## exp039：LLM（Qwen3-1.7B + LoRA）の回帰モデル
+
+### 目的
+
+メンターは Qwen3-8B + LoRA の回帰モデルを使い、単体で Private 0.41487 と、私たちの全部入り（0.41867）より良い結果を出している（LLM 導入で Private −0.0125）。同じ設定を、この PC（GPU 8GB）で回せる Qwen3-1.7B で試す。
+
+### 方法（[exp/exp039_llm_reg.py](exp/exp039_llm_reg.py)、`.venv-gpu`）
+
+- 入力：`Search query: … / Product title: … / Brand: … / Description: …` と、末尾の問いかけ文 `How relevant is the product to the search query?` を 1 つのテキストにする（最大 256 トークン）。長い分は説明文の後ろから切り、問いかけ文は必ず残す。検索語はスペル修正をかけない元のもの。ブランドは attributes.csv の MFG Brand Name（"Unbranded" と欠損は空）
+- モデル：Qwen3-1.7B の本体（生成の出力層なし）。最後のトークンの内部表現 → 線形層（重み 0・バイアスは学習データの平均）で関連度を直接出す
+- 学習：本体は固定し、LoRA（r=16、alpha=32、dropout 0.05、attention と MLP の全線形層、1,740 万パラメータ）と線形層だけを学習。損失は MSE、学習率は LoRA 5e-5・線形層 1e-4、1 エポック（3,704 ステップ）、warmup 5% の後は線形に減衰、バッチ 8 × 2、bf16、勾配チェックポイント
+- 予測：LoRA を本体に統合してから、学習に使っていない fold と test の全行を予測する
+- fold：ほかのモデルと同じ。GPU 用の環境は scikit-learn 1.9.1 で、GroupKFold の分け方が 1.8.0 から変わっていた（計算し直すと既存の fold と 2 割しか一致しない）。そのため、保存済みの入力ファイル（`ft_ce_bge_base_title_desc/input.json`）の fold 番号を読む
+- 入力の長さ：平均 207 トークン、35% の行が 256 トークンで切られる
+- GPU メモリは最大 4.2GB。時間は 1 fold あたり学習 110 分 + 検証の予測 6 分 + test の予測 69 分 = 約 3 時間 6 分
+- 失敗と修正：1 回目は CUDA のメモリ不足（再実行では起きず、原因は不明）。2 回目は 1 エポックのステップ数 × バッチ（59,264 行）が学習の行数（59,253 行）を超え、最後のステップで空のバッチになって落ちた（並べ順を多めに用意して修正）
+
+### 結果（fold 0）
+
+| モデル | fold 0 の単独 RMSE |
+|---|---|
+| **Qwen3-1.7B + LoRA（回帰）** | **0.42395** |
+| v2-m3（タイトル + 説明文、種 2） | 0.43346 |
+| v2-m3（タイトル + 説明文） | 0.43425 |
+| DeBERTa base（タイトル + 説明文） | 0.43529 |
+| ModernBERT（タイトル + 説明文） | 0.43553 |
+| Qwen3-Reranker-0.6B（タイトル、exp032） | 0.44438 |
+
+- 予測の平均 2.374、標準偏差 0.322、相関 0.617
+- ほかのファインチューニングのスコアとの相関（fold 0）：v2-m3 0.889、DeBERTa 0.881、ModernBERT 0.880、Qwen3-Reranker 0.860
+- exp036 の LightGBM のメンバーとの単純な重み付き平均（fold 0。重みは fold 0 で選んだので楽観的な見積もり）
+
+| | fold 0 の RMSE |
+|---|---|
+| exp036 lgb_base | 0.41473 |
+| 0.3 × LLM + 0.7 × lgb_base | **0.41272**（−0.0020） |
+| 0.3 × LLM + 0.7 × xgb_d6 | 0.41295 |
+
+### 考察
+
+- 1.7B でも、単独で既存の最良のファインチューニング（v2-m3、5.7 億）より 0.0095 良い。メンターの結果どおり、LLM + LoRA の回帰は強い
+- 既存のモデルとの相関が 0.86〜0.91 と低く、単純な平均でも fold 0 で −0.002。exp029 の DeBERTa と同じく「系統の違う強いモデル」として、LB にも効くことが期待できる
+- fold 1〜4 と、exp040（特徴量に加えた LightGBM 単体・スタッキング）は [exp/exp040_pipeline.ps1](exp/exp040_pipeline.ps1) で続けて実行中
