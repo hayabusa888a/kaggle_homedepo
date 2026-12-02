@@ -64,7 +64,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp036（lgb_trees） | 2026-11-04 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41678 | 未提出 | `output/exp036/submission_lgb_trees.csv` |
 | exp037 | 2026-12-01 | DeBERTa（mxbai-rerank）の base と large の短い比較（学習 8,000 ペア・1 エポック、fold 0 で評価） | base 0.44945 / large 0.46649（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) |
 | exp038 | 2026-12-01 | 素の DeBERTa-v3（microsoft/deberta-v3-base・large）で exp037 と同じ短い比較 | base 0.46493 / large 0.45298（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) `-Exp exp038` |
-| exp039 | 2026-12-02 | LLM（Qwen3-1.7B + LoRA）の回帰（メンターの設定）。fold 0〜1 のみ（fold 2〜4 は実行中） | 単独 fold 0 0.42395・fold 1 0.42307 | — | [exp/exp039_llm_reg.py](exp/exp039_llm_reg.py) |
+| exp039 | 2026-12-02 | LLM（Qwen3-1.7B + LoRA）の回帰（メンターの設定）。fold 0〜2 のみ（fold 3〜4 は実行中） | 単独 fold 0 0.42395・fold 1 0.42307・fold 2 0.42494 | — | [exp/exp039_llm_reg.py](exp/exp039_llm_reg.py) |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -2647,4 +2647,8 @@ exp037 の large（mxbai-rerank-large-v1）は、中身は DeBERTa-v3-large だ�
 - 単独 RMSE 0.42307（予測の平均 2.387、標準偏差 0.333、相関 0.612）。fold 0 とほぼ同じ水準で、安定している
 - 時間は 185.5 分、GPU メモリは最大 4.2GB
 
-- fold 2〜4 と、exp040（特徴量に加えた LightGBM 単体・スタッキング）は [exp/exp040_pipeline.ps1](exp/exp040_pipeline.ps1) で続けて実行中
+### 結果（fold 2、2026-12-02 09:41 終了）
+
+- 単独 RMSE 0.42494（予測の平均 2.390、標準偏差 0.343、相関 0.605）。時間は 185.1 分、GPU メモリは最大 4.2GB
+
+- fold 3〜4 と、exp040（特徴量に加えた LightGBM 単体・スタッキング）は [exp/exp040_pipeline.ps1](exp/exp040_pipeline.ps1) で続けて実行中
