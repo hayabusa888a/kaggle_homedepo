@@ -64,7 +64,11 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp036（lgb_trees） | 2026-11-04 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41678 | 未提出 | `output/exp036/submission_lgb_trees.csv` |
 | exp037 | 2026-12-01 | DeBERTa（mxbai-rerank）の base と large の短い比較（学習 8,000 ペア・1 エポック、fold 0 で評価） | base 0.44945 / large 0.46649（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) |
 | exp038 | 2026-12-01 | 素の DeBERTa-v3（microsoft/deberta-v3-base・large）で exp037 と同じ短い比較 | base 0.46493 / large 0.45298（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) `-Exp exp038` |
-| exp039 | 2026-12-02 | LLM（Qwen3-1.7B + LoRA）の回帰（メンターの設定）。fold 0〜3 のみ（fold 4 は実行中） | 単独 fold 0 0.42395・fold 1 0.42307・fold 2 0.42494・fold 3 0.41888 | — | [exp/exp039_llm_reg.py](exp/exp039_llm_reg.py) |
+| exp039 | 2026-12-02 | LLM（Qwen3-1.7B + LoRA）の回帰（メンターの設定）、5 fold。単体の提出は exp040 の submission_llm_only | 単独 OOF 0.42400 | 未提出 | [exp/exp039_llm_reg.py](exp/exp039_llm_reg.py) |
+| exp040（単体） | 2026-12-02 | exp036 の特徴量に LLM（exp039）のスコアと同じ検索語の中での相対値 3 列を加えた LightGBM 単体 | **0.41289** | 未提出 | `output/exp040/submission_all.csv` |
+| exp040（linear_trees） | 2026-12-02 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41304** | 未提出 | `output/exp040/submission_linear_trees.csv` |
+| exp040（lgb_trees） | 2026-12-02 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41340 | 未提出 | `output/exp040/submission_lgb_trees.csv` |
+| exp040（LLM 単体） | 2026-12-02 | exp039 の 5 つの fold の test 予測の平均（参考） | 0.42400 | 未提出 | `output/exp040/submission_llm_only.csv` |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -2655,4 +2659,42 @@ exp037 の large（mxbai-rerank-large-v1）は、中身は DeBERTa-v3-large だ�
 
 - 単独 RMSE 0.41888（予測の平均 2.379、標準偏差 0.316、相関 0.599）。時間は 186.2 分、GPU メモリは最大 4.2GB
 
-- fold 4 と、exp040（特徴量に加えた LightGBM 単体・スタッキング）は [exp/exp040_pipeline.ps1](exp/exp040_pipeline.ps1) で続けて実行中
+### 結果（fold 4 と全体、2026-12-02 15:57 終了）
+
+| fold | 0 | 1 | 2 | 3 | 4 | 全体（OOF） |
+|---|---|---|---|---|---|---|
+| 単独 RMSE | 0.42395 | 0.42307 | 0.42494 | 0.41888 | 0.42910 | **0.42400** |
+
+- 全体の OOF での相関：v2-m3（タイトル + 説明文）0.886、DeBERTa 0.881、ModernBERT 0.877
+- 5 fold の合計時間は約 15.5 時間（1 fold 約 3 時間 6 分）。fold 0 の失敗 2 回分を含めると約 19 時間
+
+## exp040：LLM のスコアを特徴量に加える
+
+### 方法（[exp/exp040_build_features.py](exp/exp040_build_features.py)、[exp/exp040_pipeline.ps1](exp/exp040_pipeline.ps1)）
+
+- exp036 の特徴量（数値 103 列 + TF-IDF など）に、exp039 の OOF スコア `llm_qwen3` と、同じ検索語の中での相対値（平均との差・最大との差・順位）の 4 列を加える（数値 107 列）
+- test は、X_test には 5 つの fold のモデルの平均、X_test_dense_fold{k} には fold k のモデルの予測を入れる（exp024 の方式）
+- 後は exp036 と同じ：LightGBM 単体（exp031_run.py）、木の 11 メンバー（exp034_members.py）、スタッキング（exp034_stack.py。"all" は 11 メンバー + LLM 単体の 12 メンバー）
+
+### 結果
+
+| | exp036 | **exp040** | 差 |
+|---|---|---|---|
+| LightGBM 単体（全列） | 0.41627 | **0.41289** | −0.00338 |
+| LightGBM 単体（数値だけ、参考） | 0.41378 | 0.41077 | −0.00301 |
+| メンバー lgb_base | 0.41661 | 0.41334 | −0.00327 |
+| メンバー xgb_d4 | 0.41678 | 0.41340 | −0.00338 |
+| メンバー cat_d8 | 0.41718 | 0.41356 | −0.00362 |
+| linear_trees（入れ子の CV） | 0.41642 | **0.41304** | −0.00338 |
+| lgb_trees（入れ子の CV） | 0.41678 | 0.41340 | −0.00338 |
+| linear_all（11 メンバー + LLM 単体） | — | 0.41306 | |
+| lgb_all（11 メンバー + LLM 単体） | — | 0.41333 | |
+
+- 区間別（全列の単体）：100k〜150k 0.40702（exp036 0.41074）、150k〜180k 0.41461（0.41718）、180k〜195k 0.43395（0.43722）、195k〜206k 0.43064（0.43387）。新しい商品の区間（test にだけある区間に近い方）でも同じだけ良くなっている
+- スタッキングで LLM 単体を 12 番目のメンバーに加えても、ほぼ変わらない（linear_all 0.41306 / linear_trees 0.41304）。LLM の情報は、特徴量として木のモデルにもう入っている
+
+### 考察
+
+- LLM のスコア 1 列（と相対値）で、すべてのモデルの CV が約 0.0033 良くなった。これまでの改善（exp029 の DeBERTa で −0.0011 程度）と比べて最も大きい
+- 1.7B でこの差なので、メンターの 8B（単独 Private 0.41487）に近づけるには、モデルを大きくする（4B）か、同じ 1.7B の種違い・入力違いを足すのが次の候補。ただし 1 モデル 5 fold で約 15.5 時間かかる
+- 提出の第一候補は、これまで LB で最良だった方式と同じ lgb_trees と linear_trees、そして単体（全列）。数値だけのモデルは、これまで CV は良くても LB で悪かった（exp027・exp028）ので、提出しない
