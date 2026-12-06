@@ -66,8 +66,8 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp038 | 2026-12-01 | 素の DeBERTa-v3（microsoft/deberta-v3-base・large）で exp037 と同じ短い比較 | base 0.46493 / large 0.45298（単独） | — | [exp/exp037_size_check.ps1](exp/exp037_size_check.ps1) `-Exp exp038` |
 | exp039 | 2026-12-02 | LLM（Qwen3-1.7B + LoRA）の回帰（メンターの設定）、5 fold。単体の提出は exp040 の submission_llm_only | 単独 OOF 0.42400 | 未提出 | [exp/exp039_llm_reg.py](exp/exp039_llm_reg.py) |
 | exp040（単体） | 2026-12-02 | exp036 の特徴量に LLM（exp039）のスコアと同じ検索語の中での相対値 3 列を加えた LightGBM 単体 | **0.41289** | 未提出 | `output/exp040/submission_all.csv` |
-| exp040（linear_trees） | 2026-12-02 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41304** | 未提出 | `output/exp040/submission_linear_trees.csv` |
-| exp040（lgb_trees） | 2026-12-02 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41340 | 未提出 | `output/exp040/submission_lgb_trees.csv` |
+| exp040（linear_trees） | 2026-12-02 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41304** | **0.41527（Public 0.41796）** | `output/exp040/submission_linear_trees.csv` |
+| exp040（lgb_trees） | 2026-12-02 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41340 | 0.41538（Public 0.41827） | `output/exp040/submission_lgb_trees.csv` |
 | exp040（LLM 単体） | 2026-12-02 | exp039 の 5 つの fold の test 予測の平均（参考） | 0.42400 | 未提出 | `output/exp040/submission_llm_only.csv` |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
@@ -2697,4 +2697,12 @@ exp037 の large（mxbai-rerank-large-v1）は、中身は DeBERTa-v3-large だ�
 
 - LLM のスコア 1 列（と相対値）で、すべてのモデルの CV が約 0.0033 良くなった。これまでの改善（exp029 の DeBERTa で −0.0011 程度）と比べて最も大きい
 - 1.7B でこの差なので、メンターの 8B（単独 Private 0.41487）に近づけるには、モデルを大きくする（4B）か、同じ 1.7B の種違い・入力違いを足すのが次の候補。ただし 1 モデル 5 fold で約 15.5 時間かかる
+### LB
+
+| 提出 | Private | Public | exp035 lgb_trees（0.41871）との差 |
+|---|---|---|---|
+| linear_trees | **0.41527** | 0.41796 | −0.00344 |
+| lgb_trees | 0.41538 | 0.41827 | −0.00333 |
+
+- CV の改善（−0.0034）が、Private でもほぼそのまま再現した。新しい最良
 - 提出の第一候補は、これまで LB で最良だった方式と同じ lgb_trees と linear_trees、そして単体（全列）。数値だけのモデルは、これまで CV は良くても LB で悪かった（exp027・exp028）ので、提出しない
