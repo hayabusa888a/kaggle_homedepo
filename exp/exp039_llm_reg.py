@@ -131,12 +131,16 @@ def main():
     # 動作確認用：学習のステップ数と、予測する行数を減らす
     p.add_argument("--max-steps", type=int, default=None)
     p.add_argument("--limit-predict", type=int, default=None)
+    # 速度の改善：学習のバッチを長さの近い行でまとめ、パディングを減らす（exp041）
+    p.add_argument("--bucket", action="store_true", help="長さの近い行でバッチを作る")
+    p.add_argument("--bucket-chunk", type=int, default=64, help="何バッチ分ずつ並べ替えるか")
+    p.add_argument("--skip-test", action="store_true", help="test を予測しない（比較用。oof だけ保存）")
     args = p.parse_args()
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     out_dir = Path(args.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     oof_path, test_path = out_dir / f"oof_fold{args.fold}.npy", out_dir / f"test_fold{args.fold}.npy"
-    if oof_path.exists() and test_path.exists():
+    if oof_path.exists() and (test_path.exists() or args.skip_test):
         print(f"fold {args.fold}: cached", flush=True)
         return
 
@@ -175,11 +179,28 @@ def main():
     model.train()
     rng = np.random.default_rng(args.seed)
     # 最後のステップでは、バッチ × 勾配をためる回数 × ステップ数が学習の行数を少し超えるので、並べ順を 1 周分多めに用意する
-    order = np.concatenate([rng.permutation(tr_idx) for _ in range(math.ceil(args.epochs) + 1)])
+    batches = []
+    for _ in range(math.ceil(args.epochs) + 1):
+        perm = rng.permutation(tr_idx)
+        if not args.bucket:
+            batches += [perm[i : i + args.batch_size] for i in range(0, len(perm), args.batch_size)]
+            continue
+        # 並べ順を「bucket_chunk バッチ分」ずつに区切り、その中で長さ順に並べてからバッチにする。
+        # バッチの順番はシャッフルし直す（長さが学習の進み具合と相関しないように）
+        size = args.batch_size * args.bucket_chunk
+        ep = []
+        for c in range(0, len(perm), size):
+            chunk = perm[c : c + size]
+            chunk = chunk[np.argsort([-len(tr_seqs[i]) for i in chunk], kind="stable")]
+            ep += [chunk[i : i + args.batch_size] for i in range(0, len(chunk), args.batch_size)]
+        batches += [ep[j] for j in rng.permutation(len(ep))]
     step, micro, run_loss, run_n, t0 = 0, 0, 0.0, 0, time.time()
+    tok_real = tok_pad = 0
     while step < total:
-        idx = order[micro * args.batch_size : (micro + 1) * args.batch_size]
+        idx = batches[micro]
         micro += 1
+        bl = [len(tr_seqs[i]) for i in idx]
+        tok_real += sum(bl); tok_pad += max(bl) * len(bl)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             pred = score(model, head, *collate([tr_seqs[i] for i in idx], pad_id))
         loss = torch.nn.functional.mse_loss(pred.float(), torch.from_numpy(y[idx]).cuda())
@@ -193,8 +214,10 @@ def main():
                 el = time.time() - t0
                 print(f"step {step}/{total} loss(mse) {run_loss / run_n:.4f} rmse {math.sqrt(run_loss / run_n):.4f} "
                       f"elapsed {el / 60:.1f}min eta {el / step * (total - step) / 60:.1f}min "
-                      f"gpu_mem_peak={torch.cuda.max_memory_allocated() / 2**30:.1f}GB", flush=True)
+                      f"gpu_mem_peak={torch.cuda.max_memory_allocated() / 2**30:.1f}GB pad_eff={tok_real / tok_pad:.3f}", flush=True)
                 run_loss, run_n = 0.0, 0
+    train_min = (time.time() - t0) / 60
+    print(f"fold {args.fold}: train done {train_min:.1f}min bucket={args.bucket} pad_eff={tok_real / tok_pad:.3f}", flush=True)
 
     adapter_dir = out_dir / f"lora_fold{args.fold}"
     model.save_pretrained(adapter_dir)
@@ -209,10 +232,11 @@ def main():
     va_rmse = float(np.sqrt(np.mean((np.clip(va_pred, 1, 3) - y[va_idx[:lim]]) ** 2)))
     print(f"fold {args.fold}: valid rmse={va_rmse:.5f} (clip 1-3) pred_mean={va_pred.mean():.3f} pred_std={va_pred.std():.4f} "
           f"pearson={np.corrcoef(va_pred, y[va_idx[:lim]])[0, 1]:.4f}", flush=True)
-    te_pred = predict(model, head, te_seqs[:lim], pad_id, args.predict_batch_size, "test")
+    te_pred = np.zeros(1) if args.skip_test else predict(model, head, te_seqs[:lim], pad_id, args.predict_batch_size, "test")
     if lim is None:
         np.save(oof_path, va_pred)
-        np.save(test_path, te_pred)
+        if not args.skip_test:
+            np.save(test_path, te_pred)
     print(f"fold {args.fold}: done, valid rmse={va_rmse:.5f} test_mean={te_pred.mean():.3f} "
           f"total {(time.time() - t0) / 60:.1f}min gpu_mem_peak={torch.cuda.max_memory_allocated() / 2**30:.1f}GB", flush=True)
 
