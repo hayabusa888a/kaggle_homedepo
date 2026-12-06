@@ -135,6 +135,7 @@ def main():
     p.add_argument("--bucket", action="store_true", help="長さの近い行でバッチを作る")
     p.add_argument("--bucket-chunk", type=int, default=64, help="何バッチ分ずつ並べ替えるか")
     p.add_argument("--skip-test", action="store_true", help="test を予測しない（比較用。oof だけ保存）")
+    p.add_argument("--no-grad-ckpt", action="store_true", help="勾配チェックポイントを使わない（メモリを使って速くする）")
     args = p.parse_args()
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
@@ -159,8 +160,9 @@ def main():
 
     base = AutoModel.from_pretrained(args.model, dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
     base.config.use_cache = False
-    base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-    base.enable_input_require_grads()
+    if not args.no_grad_ckpt:
+        base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        base.enable_input_require_grads()
     model = get_peft_model(base, LoraConfig(r=args.lora_r, lora_alpha=args.lora_alpha, lora_dropout=args.lora_dropout,
                                             target_modules=LORA_TARGETS))
     head = torch.nn.Linear(base.config.hidden_size, 1).cuda()
@@ -224,7 +226,8 @@ def main():
     torch.save(head.state_dict(), adapter_dir / "head.pt")
     model.eval()
     model = model.merge_and_unload()  # 予測の前に LoRA を本体に統合して速くする
-    model.gradient_checkpointing_disable()
+    if not args.no_grad_ckpt:
+        model.gradient_checkpointing_disable()
     torch.cuda.empty_cache()
 
     lim = args.limit_predict
