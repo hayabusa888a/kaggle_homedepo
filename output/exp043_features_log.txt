@@ -1,0 +1,6 @@
+2026-12-07 17:28:45 llm_granite (llm_granite3.1_2b): standalone OOF rmse 0.42683, fold0 0.42663, fold1 0.42545, fold2 0.43537, fold3 0.42146, fold4 0.42513
+2026-12-07 17:28:46 corr(llm_granite, ft_ce_large_title_desc) = 0.8765
+2026-12-07 17:28:46 corr(llm_granite, ft_ce_deberta_title_desc) = 0.8768
+2026-12-07 17:28:46 corr(llm_granite, ft_ce_modernbert_title_desc) = 0.8662
+2026-12-07 17:28:46 corr(llm_granite, llm_qwen3) = 0.9256
+2026-12-07 17:29:15 saved: C:\kaggle_homedepo\data\features\exp043 (n_dense 111)
