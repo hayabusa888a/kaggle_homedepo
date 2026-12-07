@@ -72,8 +72,8 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp041 | 2026-12-06 | LLM の学習を速くする設定の比較（長さの近い行でバッチを作る／勾配チェックポイントを外す／バッチ 16×1／予測のバッチ） | 長さ順バッチ：学習 110.4→94.4 分、fold 0 単独 0.42395→0.42523 | — | [exp/exp041_speed_check.ps1](exp/exp041_speed_check.ps1) |
 | exp042 | 2026-12-06 | 2 本目の LLM（系統の違う SmolLM2-1.7B・Granite-3.1-2B）を fold 0 で評価。LLM 入りの木の平均に混ぜた効果で判定 | 単独 SmolLM2 0.43201・Granite 0.42663／木に混ぜて SmolLM2 −0.00017・Granite −0.00046 | — | [exp/exp042_eval_fold0.py](exp/exp042_eval_fold0.py) |
 | exp043（単体） | 2026-12-07 | exp040 の特徴量に 2 本目の LLM（Granite-3.1-2B、5 fold の OOF 0.42683）のスコアと相対値 3 列を加えた LightGBM 単体 | **0.41171** | 未提出 | `output/exp043/submission_all.csv` |
-| exp043（linear_trees） | 2026-12-07 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41171** | 未提出 | `output/exp043/submission_linear_trees.csv` |
-| exp043（lgb_trees） | 2026-12-07 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41215 | 未提出 | `output/exp043/submission_lgb_trees.csv` |
+| exp043（linear_trees） | 2026-12-07 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41171** | **0.41362（Public 0.41646）** | `output/exp043/submission_linear_trees.csv` |
+| exp043（lgb_trees） | 2026-12-07 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41215 | 0.41373（Public 0.41673） | `output/exp043/submission_lgb_trees.csv` |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -2821,4 +2821,13 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 - fold 2 の Granite が悪かった（0.43537）が、特徴量としての効果は全体で出ている
 - exp040 の CV と Private の関係（CV の改善がそのまま Private に出た）が続けば、linear_trees の Private は 0.4140 前後の見込み
 - 提出の候補：linear_trees（CV 最良、exp040 で LB 最良の方式）と lgb_trees
+
+### LB
+
+| 提出 | Private | Public | exp040 linear_trees（0.41527）との差 |
+|---|---|---|---|
+| **linear_trees** | **0.41362** | 0.41646 | **−0.00165** |
+| lgb_trees | 0.41373 | 0.41673 | −0.00154 |
+
+- CV の改善（−0.0013）より、Private の改善（−0.0017）のほうが少し大きい。新しい最良。メンターの最良（0.41180）との差は 0.0018
 
