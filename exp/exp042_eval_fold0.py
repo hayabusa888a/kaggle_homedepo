@@ -5,6 +5,7 @@
 代わりに fold 0 の行の中で、exp040 の linear_trees 相当（木の 11 メンバーの平均）と新しい LLM の予測を線形に混ぜ、
 混ぜる重みは検索語で 2 つに分けた片方で決めて、もう片方で評価する（入れ替えて 2 回）。
     python exp/exp042_eval_fold0.py llm_smollm2_1.7b llm_granite3.1_2b llm_qwen3_1.7b_bucket
+    python exp/exp042_eval_fold0.py --base=exp043 llm_qwen3_1.7b_attrs   # exp043 の木（Qwen + Granite 入り）を基準にする（exp044）
 """
 import json
 import sys
@@ -49,19 +50,21 @@ def nested(X: np.ndarray, y: np.ndarray, half: np.ndarray) -> float:
 
 
 def main():
-    meta = json.loads((ROOT / "data" / "features" / "exp040" / "meta.json").read_text(encoding="utf-8"))
+    base_exp = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--base=")), "exp040")
+    names = [a for a in sys.argv[1:] if not a.startswith("--")]
+    meta = json.loads((ROOT / "data" / "features" / base_exp / "meta.json").read_text(encoding="utf-8"))
     groups = np.array(meta["groups"])
     folds = fold_ids(pd.Series(meta["groups"]))
-    y_all = np.load(ROOT / "data" / "features" / "exp040" / "y.npy")
+    y_all = np.load(ROOT / "data" / "features" / base_exp / "y.npy")
     m = folds == 0
     y, half = y_all[m], half_split(groups[m])
-    trees = np.mean([np.load(ROOT / "output" / "exp040" / "members" / f"{k}.npz")["oof"][m] for k in MEMBERS], axis=0)
+    trees = np.mean([np.load(ROOT / "output" / base_exp / "members" / f"{k}.npz")["oof"][m] for k in MEMBERS], axis=0)
     qwen = np.load(ROOT / "data" / "processed" / "llm_qwen3_1.7b" / "oof_fold0.npy")
 
     print(f"fold 0 ({m.sum()} rows)")
-    print(f"  exp040 trees mean (LLM 入りの特徴量)       : {rmse(trees, y):.5f}  nested-linear {nested(trees[:, None], y, half):.5f}")
+    print(f"  {base_exp} trees mean (LLM 入りの特徴量)       : {rmse(trees, y):.5f}  nested-linear {nested(trees[:, None], y, half):.5f}")
     print(f"  Qwen3-1.7B (exp039) 単独                    : {rmse(qwen, y):.5f}")
-    for name in sys.argv[1:]:
+    for name in names:
         path = ROOT / "data" / "processed" / name / "oof_fold0.npy"
         if not path.exists():
             print(f"  {name}: なし")

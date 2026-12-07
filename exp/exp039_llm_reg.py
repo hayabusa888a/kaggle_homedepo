@@ -34,7 +34,19 @@ QUESTION = "\nHow relevant is the product to the search query?"
 LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
 
-def load_frames():
+def attribute_text(attr: pd.DataFrame) -> pd.Series:
+    """商品ごとの属性を 1 つのテキストにする（exp044）。箇条書き（Bullet01〜）を先に、その後に「名前: 値」を並べる。
+    ブランド名は別の行で入れるので除く"""
+    a = attr.dropna(subset=["product_uid", "value"]).astype({"product_uid": int})
+    a = a[a["name"] != "MFG Brand Name"]
+    is_bullet = a["name"].str.startswith("Bullet")
+    a = a.assign(line=np.where(is_bullet, "- " + a["value"].astype(str), a["name"] + ": " + a["value"].astype(str)),
+                 order=np.where(is_bullet, 0, 1))
+    a = a.sort_values(["product_uid", "order"], kind="stable")
+    return a.groupby("product_uid")["line"].agg("\n".join)
+
+
+def load_frames(input_field: str = "desc"):
     """train / test に説明文とブランド名を付けて返す。ブランド名は attributes.csv の MFG Brand Name（"Unbranded" は空にする）"""
     train = pd.read_csv(INPUT_DIR / "train.csv", encoding=ENCODING)
     test = pd.read_csv(INPUT_DIR / "test.csv", encoding=ENCODING)
@@ -43,9 +55,15 @@ def load_frames():
     brand = attr.loc[attr["name"] == "MFG Brand Name", ["product_uid", "value"]].dropna()
     brand = brand[brand["value"].str.strip().str.lower() != "unbranded"]
     brand = brand.astype({"product_uid": int}).drop_duplicates("product_uid").set_index("product_uid")["value"]
+    attrs = attribute_text(attr) if input_field == "attrs" else None
     for df in (train, test):
         df["desc"] = df["product_uid"].map(desc).fillna("")
         df["brand"] = df["product_uid"].map(brand).fillna("")
+        if input_field == "attrs":
+            # 属性のない商品（train の 24%）は説明文で代用する
+            a = df["product_uid"].map(attrs)
+            df["text_label"] = np.where(a.notna(), "Attributes", "Description")
+            df["desc"] = a.fillna(df["desc"])
     return train, test
 
 
@@ -61,8 +79,9 @@ def fold_ids(train: pd.DataFrame) -> np.ndarray:
 
 def encode(df: pd.DataFrame, tokenizer, max_length: int) -> list[list[int]]:
     """1 行ごとにトークン列を作る。説明文だけを、全体が max_length に収まるよう後ろから切り詰める"""
+    label = df["text_label"] if "text_label" in df else "Description"
     heads = ("Search query: " + df["search_term"] + "\nProduct title: " + df["product_title"]
-             + "\nBrand: " + df["brand"] + "\nDescription: ").tolist()
+             + "\nBrand: " + df["brand"] + "\n" + label + ": ").tolist()
     head_ids = tokenizer(heads, add_special_tokens=False)["input_ids"]
     tail_ids = tokenizer(QUESTION, add_special_tokens=False)["input_ids"]
     # 説明文は商品ごとに 1 回だけトークン化する（長い説明文は先に文字数で切っておく）
@@ -135,6 +154,8 @@ def main():
     p.add_argument("--bucket", action="store_true", help="長さの近い行でバッチを作る")
     p.add_argument("--bucket-chunk", type=int, default=64, help="何バッチ分ずつ並べ替えるか")
     p.add_argument("--skip-test", action="store_true", help="test を予測しない（比較用。oof だけ保存）")
+    p.add_argument("--input-field", default="desc", choices=["desc", "attrs"],
+                   help="タイトルの後に入れる商品の情報（desc：説明文、attrs：属性。属性のない商品は説明文）")
     p.add_argument("--no-grad-ckpt", action="store_true", help="勾配チェックポイントを使わない（メモリを使って速くする）")
     args = p.parse_args()
 
@@ -145,7 +166,7 @@ def main():
         print(f"fold {args.fold}: cached", flush=True)
         return
 
-    train, test = load_frames()
+    train, test = load_frames(args.input_field)
     folds = fold_ids(train)
     tr_idx, va_idx = np.where(folds != args.fold)[0], np.where(folds == args.fold)[0]
     tokenizer = AutoTokenizer.from_pretrained(args.model)
