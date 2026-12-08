@@ -77,12 +77,25 @@ def fold_ids(train: pd.DataFrame) -> np.ndarray:
     return np.array([r[3] for r in data])
 
 
+def lora_targets(base) -> list[str]:
+    """Qwen 型の層の名前（LORA_TARGETS）がそろうモデルはそれを使う。
+    そろわないモデル（LFM2 など、名前が違う）は、すべての線形層に LoRA をかける"""
+    names = {n.split(".")[-1] for n, m in base.named_modules() if isinstance(m, torch.nn.Linear)}
+    targets = LORA_TARGETS if set(LORA_TARGETS) <= names else sorted(names)
+    print(f"lora targets: {targets}", flush=True)
+    return targets
+
+
 def encode(df: pd.DataFrame, tokenizer, max_length: int) -> list[list[int]]:
     """1 行ごとにトークン列を作る。説明文だけを、全体が max_length に収まるよう後ろから切り詰める"""
     label = df["text_label"] if "text_label" in df else "Description"
     heads = ("Search query: " + df["search_term"] + "\nProduct title: " + df["product_title"]
              + "\nBrand: " + df["brand"] + "\n" + label + ": ").tolist()
-    head_ids = tokenizer(heads, add_special_tokens=False)["input_ids"]
+    # トークナイザーが標準で文頭トークン（BOS）を付けるモデル（Gemma、LFM2 など）だけ、先頭に付ける。
+    # Qwen・Granite・OLMo-2 は標準で付けないので、今までと同じ
+    adds_bos = tokenizer.bos_token_id is not None and tokenizer("x")["input_ids"][:1] == [tokenizer.bos_token_id]
+    bos = [tokenizer.bos_token_id] if adds_bos else []
+    head_ids = [bos + h for h in tokenizer(heads, add_special_tokens=False)["input_ids"]]
     tail_ids = tokenizer(QUESTION, add_special_tokens=False)["input_ids"]
     # 説明文は商品ごとに 1 回だけトークン化する（長い説明文は先に文字数で切っておく）
     uniq = df["desc"].drop_duplicates()
@@ -185,7 +198,7 @@ def main():
         base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         base.enable_input_require_grads()
     model = get_peft_model(base, LoraConfig(r=args.lora_r, lora_alpha=args.lora_alpha, lora_dropout=args.lora_dropout,
-                                            target_modules=LORA_TARGETS))
+                                            target_modules=lora_targets(base)))
     head = torch.nn.Linear(base.config.hidden_size, 1).cuda()
     torch.nn.init.zeros_(head.weight)
     torch.nn.init.constant_(head.bias, float(y[tr_idx].mean()))
