@@ -75,7 +75,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp043（linear_trees） | 2026-12-07 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41171** | **0.41362（Public 0.41646）** | `output/exp043/submission_linear_trees.csv` |
 | exp043（lgb_trees） | 2026-12-07 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41215 | 0.41373（Public 0.41673） | `output/exp043/submission_lgb_trees.csv` |
 | exp044（fold 0） | 2026-12-07 | Qwen3-1.7B の入力を説明文から商品の属性に変える（属性の無い商品は説明文）。fold 0 で exp043 の木に混ぜた効果で判定 | 単独 0.42717（説明文版 0.42395）、Qwen との相関 0.970、木に混ぜて ±0.00000 | — | [exp/exp044_pipeline.ps1](exp/exp044_pipeline.ps1) |
-| exp044（linear_trees） | 2026-12-08 | exp043 の特徴量に属性版 Qwen3-1.7B（5 fold の OOF 0.42472）のスコアと相対値 3 列を加え、木の 11 メンバーの重み付き平均 | **0.41159**（単体 0.41163、lgb_trees 0.41196） | 未提出 | `output/exp044/submission_linear_trees.csv` |
+| exp044（linear_trees） | 2026-12-08 | exp043 の特徴量に属性版 Qwen3-1.7B（5 fold の OOF 0.42472）のスコアと相対値 3 列を加え、木の 11 メンバーの重み付き平均 | **0.41159**（単体 0.41163、lgb_trees 0.41196） | 0.41364（Public 0.41643） | `output/exp044/submission_linear_trees.csv` |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -2893,4 +2893,12 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 - 入力を変えても同じ Qwen3-1.7B では、説明文版との相関が 0.969 と高く、新しい情報はほとんど足されない。系統の違うモデル（Granite、相関 0.926）のほうが効いた
 - GPU 15.9 時間に対して効果は小さい。今後の LLM は、モデルの系統を変える方向のほうが見込みがある
 - 提出の候補：linear_trees（`output/exp044/submission_linear_trees.csv`、CV 最良）。Private で exp043 から変わらない可能性も十分ある
+
+### LB
+
+| 提出 | Private | Public | exp043 linear_trees（0.41362 / 0.41646）との差 |
+|---|---|---|---|
+| linear_trees | 0.41364 | 0.41643 | +0.00002 / −0.00003 |
+
+- CV の改善（−0.00012）は LB に出ず、exp043 と同じ。最良は exp043 linear_trees（Private 0.41362）のまま。属性版 Qwen は効果なしと判断する
 
