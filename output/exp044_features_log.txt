@@ -1,0 +1,6 @@
+2026-12-08 11:00:17 llm_qwen3_attrs (llm_qwen3_1.7b_attrs): standalone OOF rmse 0.42472, fold0 0.42717, fold1 0.42481, fold2 0.42441, fold3 0.41872, fold4 0.42844
+2026-12-08 11:00:18 corr(llm_qwen3_attrs, ft_ce_large_title_desc) = 0.8782
+2026-12-08 11:00:18 corr(llm_qwen3_attrs, ft_ce_deberta_title_desc) = 0.8727
+2026-12-08 11:00:18 corr(llm_qwen3_attrs, ft_ce_modernbert_title_desc) = 0.8697
+2026-12-08 11:00:18 corr(llm_qwen3_attrs, llm_qwen3) = 0.9691
+2026-12-08 11:00:53 saved: C:\kaggle_homedepo\data\features\exp044 (n_dense 115)
