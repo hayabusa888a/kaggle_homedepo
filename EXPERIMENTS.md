@@ -74,6 +74,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp043（単体） | 2026-12-07 | exp040 の特徴量に 2 本目の LLM（Granite-3.1-2B、5 fold の OOF 0.42683）のスコアと相対値 3 列を加えた LightGBM 単体 | **0.41171** | 未提出 | `output/exp043/submission_all.csv` |
 | exp043（linear_trees） | 2026-12-07 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41171** | **0.41362（Public 0.41646）** | `output/exp043/submission_linear_trees.csv` |
 | exp043（lgb_trees） | 2026-12-07 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41215 | 0.41373（Public 0.41673） | `output/exp043/submission_lgb_trees.csv` |
+| exp043（LLM 2 本の平均） | 2026-12-09 | Qwen3-1.7B と Granite-3.1-2B の予測の単純平均（木は使わない、参考） | 0.41998（単独 Qwen 0.42400・Granite 0.42683、相関 0.926） | 未提出 | `output/exp043/submission_llm_mean.csv` |
 | exp044（fold 0） | 2026-12-07 | Qwen3-1.7B の入力を説明文から商品の属性に変える（属性の無い商品は説明文）。fold 0 で exp043 の木に混ぜた効果で判定 | 単独 0.42717（説明文版 0.42395）、Qwen との相関 0.970、木に混ぜて ±0.00000 | — | [exp/exp044_pipeline.ps1](exp/exp044_pipeline.ps1) |
 | exp044（linear_trees） | 2026-12-08 | exp043 の特徴量に属性版 Qwen3-1.7B（5 fold の OOF 0.42472）のスコアと相対値 3 列を加え、木の 11 メンバーの重み付き平均 | **0.41159**（単体 0.41163、lgb_trees 0.41196） | 0.41364（Public 0.41643） | `output/exp044/submission_linear_trees.csv` |
 | exp045 | 2026-12-08 | 系統の違う 3 本目の LLM の候補（OLMo-2-1B、LFM2-1.2B）を fold 0 で評価。exp043 の木に混ぜた効果で判定 | 単独 OLMo-2 0.43504・LFM2 0.43165／Qwen との相関 0.913・0.923／木に混ぜて +0.00003・+0.00004 | — | [exp/exp045_fold0.ps1](exp/exp045_fold0.ps1) |
