@@ -24,7 +24,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-from peft import LoraConfig, get_peft_model
+from peft import LoraConfig, get_peft_model, set_peft_model_state_dict
+from safetensors.torch import load_file
 from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
 
 INPUT_DIR = Path(__file__).resolve().parents[1] / "input"
@@ -169,12 +170,16 @@ def main():
     p.add_argument("--skip-test", action="store_true", help="test を予測しない（比較用。oof だけ保存）")
     p.add_argument("--input-field", default="desc", choices=["desc", "attrs"],
                    help="タイトルの後に入れる商品の情報（desc：説明文、attrs：属性。属性のない商品は説明文）")
+    p.add_argument("--ckpt-every", type=int, default=300, help="学習の途中経過を何ステップごとに保存するか（0 で保存しない。中断後の再開用）")
     p.add_argument("--no-grad-ckpt", action="store_true", help="勾配チェックポイントを使わない（メモリを使って速くする）")
     args = p.parse_args()
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     out_dir = Path(args.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     oof_path, test_path = out_dir / f"oof_fold{args.fold}.npy", out_dir / f"test_fold{args.fold}.npy"
+    # 再開用：学習の途中経過（ckpt）と、学習を終えた LoRA と線形層（adapter_dir、head.pt を最後に書く）
+    ckpt_path, adapter_dir = out_dir / f"ckpt_fold{args.fold}.pt", out_dir / f"lora_fold{args.fold}"
+    trained = (adapter_dir / "head.pt").exists()
     if oof_path.exists() and (test_path.exists() or args.skip_test):
         print(f"fold {args.fold}: cached", flush=True)
         return
@@ -232,6 +237,22 @@ def main():
         batches += [ep[j] for j in rng.permutation(len(ep))]
     step, micro, run_loss, run_n, t0 = 0, 0, 0.0, 0, time.time()
     tok_real = tok_pad = 0
+    trainable = {n: p for n, p in model.named_parameters() if p.requires_grad}
+    if trained:  # 学習は終わっている（予測の途中で止まった）ので、保存した重みを読んで予測だけする
+        set_peft_model_state_dict(model, load_file(adapter_dir / "adapter_model.safetensors"))
+        head.load_state_dict(torch.load(adapter_dir / "head.pt", map_location="cuda"))
+        step = total
+        print(f"fold {args.fold}: loaded trained weights from {adapter_dir}", flush=True)
+    elif ckpt_path.exists():  # 中断した学習の続きから始める（バッチの並び順は seed で決まるので、micro の位置から続ける）
+        ck = torch.load(ckpt_path, map_location="cuda", weights_only=False)
+        with torch.no_grad():
+            for n, p in trainable.items():
+                p.copy_(ck["lora"][n])
+        head.load_state_dict(ck["head"]); opt.load_state_dict(ck["opt"]); sched.load_state_dict(ck["sched"])
+        step, micro = ck["step"], ck["micro"]
+        torch.set_rng_state(ck["rng_cpu"].cpu()); torch.cuda.set_rng_state(ck["rng_cuda"].cpu())
+        print(f"fold {args.fold}: resumed from step {step}/{total}", flush=True)
+    step0 = step
     while step < total:
         idx = batches[micro]
         micro += 1
@@ -249,15 +270,22 @@ def main():
             if step % 100 == 0 or step == total:
                 el = time.time() - t0
                 print(f"step {step}/{total} loss(mse) {run_loss / run_n:.4f} rmse {math.sqrt(run_loss / run_n):.4f} "
-                      f"elapsed {el / 60:.1f}min eta {el / step * (total - step) / 60:.1f}min "
+                      f"elapsed {el / 60:.1f}min eta {el / (step - step0) * (total - step) / 60:.1f}min "
                       f"gpu_mem_peak={torch.cuda.max_memory_allocated() / 2**30:.1f}GB pad_eff={tok_real / tok_pad:.3f}", flush=True)
                 run_loss, run_n = 0.0, 0
+            if args.ckpt_every and step % args.ckpt_every == 0 and step < total:
+                tmp = ckpt_path.with_suffix(".tmp")
+                torch.save({"lora": {n: p.detach() for n, p in trainable.items()}, "head": head.state_dict(),
+                            "opt": opt.state_dict(), "sched": sched.state_dict(), "step": step, "micro": micro,
+                            "rng_cpu": torch.get_rng_state(), "rng_cuda": torch.cuda.get_rng_state()}, tmp)
+                tmp.replace(ckpt_path)  # 書き込み途中で止まっても前のチェックポイントが壊れないように、書き終えてから置き換える
     train_min = (time.time() - t0) / 60
-    print(f"fold {args.fold}: train done {train_min:.1f}min bucket={args.bucket} pad_eff={tok_real / tok_pad:.3f}", flush=True)
+    print(f"fold {args.fold}: train done {train_min:.1f}min bucket={args.bucket} pad_eff={tok_real / max(tok_pad, 1):.3f}", flush=True)
 
-    adapter_dir = out_dir / f"lora_fold{args.fold}"
-    model.save_pretrained(adapter_dir)
-    torch.save(head.state_dict(), adapter_dir / "head.pt")
+    if not trained:
+        model.save_pretrained(adapter_dir)
+        torch.save(head.state_dict(), adapter_dir / "head.pt")
+        ckpt_path.unlink(missing_ok=True)
     model.eval()
     model = model.merge_and_unload()  # 予測の前に LoRA を本体に統合して速くする
     if not args.no_grad_ckpt:
