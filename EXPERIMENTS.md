@@ -79,6 +79,10 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp044（linear_trees） | 2026-12-08 | exp043 の特徴量に属性版 Qwen3-1.7B（5 fold の OOF 0.42472）のスコアと相対値 3 列を加え、木の 11 メンバーの重み付き平均 | **0.41159**（単体 0.41163、lgb_trees 0.41196） | 0.41364（Public 0.41643） | `output/exp044/submission_linear_trees.csv` |
 | exp045 | 2026-12-08 | 系統の違う 3 本目の LLM の候補（OLMo-2-1B、LFM2-1.2B）を fold 0 で評価。exp043 の木に混ぜた効果で判定 | 単独 OLMo-2 0.43504・LFM2 0.43165／Qwen との相関 0.913・0.923／木に混ぜて +0.00003・+0.00004 | — | [exp/exp045_fold0.ps1](exp/exp045_fold0.ps1) |
 | exp046 | 2026-12-09 | Gemma（Gemma-2-2B、Gemma-3-1B）を fold 0 で評価。exp043 の木に混ぜた効果で判定 | 単独 Gemma-2-2B **0.42000**・Gemma-3-1B 0.43271／Qwen との相関 0.934・0.910／木に混ぜて −0.00035・+0.00008 | — | [exp/exp046_fold0.ps1](exp/exp046_fold0.ps1) |
+| exp047（単体） | 2026-12-11 | exp043 の特徴量に 3 本目の LLM（Gemma-2-2B、5 fold の OOF 0.41909）のスコアと相対値 3 列を加えた LightGBM 単体 | **0.41069** | 未提出 | `output/exp047/submission_all.csv` |
+| exp047（linear_trees） | 2026-12-11 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41071** | 未提出 | `output/exp047/submission_linear_trees.csv` |
+| exp047（lgb_trees） | 2026-12-11 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41117 | 未提出 | `output/exp047/submission_lgb_trees.csv` |
+| exp047（LLM 単体） | 2026-12-11 | Gemma-2-2B の 5 つの fold の test 予測の平均（参考） | 0.41909 | 未提出 | `output/exp047/submission_llm_gemma2_only.csv` |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -2952,3 +2956,34 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 - Gemma-2-2B は単独 0.42000 で、これまでの LLM で最も良い（Qwen 0.42395、Granite 0.42663）。Qwen・Granite 入りの今の木に混ぜても −0.00035 改善し、重みも 0.21 付く。Granite を入れる前の判定（−0.00046）に近い大きさで、Granite は特徴量に入れて Private を 0.0017 下げた
 - Gemma-3-1B は単独 0.43 台で効果なし。exp045 と同じく、1B 級は単独の精度が足りない
 - 決めておいた基準（混ぜて +0.0005 以上の改善）には少し届かないが、単独の精度が最も良く、特徴量として木に入れたときの効果は混ぜたときより大きい傾向（Granite）なので、Gemma-2-2B は 5 fold に進める候補。fold 0 も test の予測が無いので取り直しになり、5 fold で約 17〜18 時間（1 fold あたり学習 2 時間 + valid 7 分 + test 約 80 分）
+
+## exp047：Gemma-2-2B を 3 本目の LLM として特徴量に加える
+
+### 方法
+
+- Gemma-2-2B + LoRA の回帰を 5 fold で学習する（設定は exp039 と同じ、`--bucket`）。fold 0 は exp046 で学習した重みを使い、test の予測だけ追加した
+- exp043 の特徴量に `llm_gemma2` と相対値 3 列（`q_llm_gemma2_diff_mean`・`_diff_max`・`_rank`）を加え（[exp/exp040_build_features.py](exp/exp040_build_features.py) `--src=exp043 --dst=exp047`）、LightGBM 単体・木の 11 メンバー・スタッキングを学習する（[exp/exp047_pipeline.ps1](exp/exp047_pipeline.ps1)）
+- 中断からの再開に対応した（[exp/exp039_llm_reg.py](exp/exp039_llm_reg.py)）：300 ステップごとに途中経過（LoRA・線形層・オプティマイザー・スケジューラー・乱数の状態）を保存し、再実行するとその続きから学習する。学習を終えた重みがあれば予測だけする。パイプラインは終わった段階を飛ばす
+- 経緯：Windows Update の自動再起動（12/10 4:55）で fold 3 の途中で止まり、途中経過から再開した。fold 3 の途中でリモートの GPU サーバー（A40 46GB、[exp/exp047_pipeline.sh](exp/exp047_pipeline.sh)）に移したが、GPU の冷却が足りず、負荷をかけると約 2 分で 88°C に達してクロックが 1740→210 MHz まで落ちた（扇風機を当てても同じ）。fold 3 の残りの学習だけサーバーで終え、予測と fold 4 はノート PC に戻した。ノート PC も電源の都合で GPU が 25W に制限され、fold 4 は 553 分かかった
+
+### 結果（2026-12-11 06:20）
+
+| fold | 0 | 1 | 2 | 3 | 4 | OOF |
+|---|---|---|---|---|---|---|
+| Gemma-2-2B 単独 | 0.42000 | 0.41945 | 0.41788 | 0.41664 | 0.42145 | **0.41909** |
+
+- 相関：Qwen3 0.939、ファインチューニングしたクロスエンコーダー（bge-v2-m3、DeBERTa、ModernBERT）0.88〜0.89
+
+| | exp043 | exp047 | 差 |
+|---|---|---|---|
+| LightGBM 単体（all） | 0.41171 | **0.41069** | −0.00102 |
+| linear_trees | 0.41171 | **0.41071** | −0.00100 |
+| lgb_trees | 0.41215 | 0.41117 | −0.00098 |
+| linear_all | — | 0.41073 | |
+
+- linear_trees の重み：lgb_seed7_ff025 0.259、xgb_d6 0.215、xgb_d4 0.168、cat_d6 0.123、lgb_huber 0.107、lgb_leaves63 0.097、cat_d8 0.030
+
+### 考察
+
+- Gemma-2-2B は単独で最も良い LLM（OOF 0.41909。Qwen 0.42400、Granite 0.42683）で、Qwen・Granite 入りの木にさらに加えても CV が 0.001 下がった。exp046 の fold 0 で混ぜたときの改善（−0.00035）より、特徴量として入れたほうが大きく効いた（Granite と同じ傾向）
+- LLM を 1 本ずつ加えたときの linear_trees の CV：exp035 0.41656 → exp040（Qwen）0.41304 → exp043（+Granite）0.41171 → exp047（+Gemma）0.41071。Private は exp043 で 0.41362。メンターの最良は 0.41180
