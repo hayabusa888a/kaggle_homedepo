@@ -83,7 +83,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp047（linear_trees） | 2026-12-11 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41071** | **0.41253（Public 0.41540）** | `output/exp047/submission_linear_trees.csv` |
 | exp047（lgb_trees） | 2026-12-11 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41117 | 未提出 | `output/exp047/submission_lgb_trees.csv` |
 | exp047（LLM 単体） | 2026-12-11 | Gemma-2-2B の 5 つの fold の test 予測の平均（参考） | 0.41909 | 未提出 | `output/exp047/submission_llm_gemma2_only.csv` |
-| exp048 | 2026-12-12 | 4 本目の LLM の候補（Phi-2、Falcon3-3B、Llama-3.2-3B、Gemma-2-9B）を fold 0 で評価。exp047 の木に混ぜた効果で判定 | 単独 Phi-2 0.43003・Falcon3 0.43107・Llama 0.42041・**Gemma-2-9B 0.41416**／木に混ぜて +0.00014・−0.00006・−0.00011・**−0.00087** | — | [exp/exp048_fold0.ps1](exp/exp048_fold0.ps1) |
+| exp048 | 2026-12-12 | 4 本目の LLM の候補（Phi-2、Falcon3-3B、Llama-3.2-3B、Gemma-2-9B、Qwen3-8B）を fold 0 で評価。exp047 の木に混ぜた効果で判定 | 単独 Phi-2 0.43003・Falcon3 0.43107・Llama 0.42041・**Gemma-2-9B 0.41416**・Qwen3-8B 0.41788／木に混ぜて +0.00014・−0.00006・−0.00011・**−0.00087**・−0.00038 | — | [exp/exp048_fold0.ps1](exp/exp048_fold0.ps1) |
 | exp049（単体） | 2026-12-13 | exp047 の特徴量に 4 本目の LLM（Llama-3.2-3B、5 fold の OOF 0.42048）のスコアと相対値 3 列を加えた LightGBM 単体 | **0.41039** | 未提出 | `output/exp049/submission_all.csv` |
 | exp049（linear_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41043** | 未提出 | `output/exp049/submission_linear_trees.csv` |
 | exp049（lgb_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41090 | 未提出 | `output/exp049/submission_lgb_trees.csv` |
@@ -3005,16 +3005,17 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 | Falcon3-3B-Base | 0.43107 | 0.929 | 0.933 | −0.00006 | −0.07 |
 | Llama-3.2-3B | 0.42041 | 0.940 | 0.956 | −0.00011 | 0.12 |
 | **Gemma-2-9B** | **0.41416** | 0.937 | 0.967 | **−0.00087** | 0.33 |
+| Qwen3-8B | 0.41788 | 0.946 | 0.958 | −0.00038 | 0.19 |
 | 参考：Gemma-2-2B（exp046） | 0.42000 | 0.939 | | | |
 
 - 木の平均だけ：0.41034、nested-linear 0.40990
-- 学習時間（fold 0）：Phi-2 176 分、Llama 155 分（ノート PC）。Falcon3 295 分、Gemma-2-9B 約 16 時間（サーバー）
+- 学習時間（fold 0）：Phi-2 176 分、Llama 155 分（ノート PC）。Falcon3 295 分、Gemma-2-9B 約 16 時間、Qwen3-8B 約 14 時間（サーバー）
 - Llama-3.2-3B はノート PC の 8GB にぎりぎり入った（ピーク 7.3GB）。ただし予測のバッチ 32 では共有メモリにはみ出して 6 倍遅くなったため、exp049 からは 8 にした
 
 ### 考察
 
 - 3B 前後の別系統（Phi-2、Falcon3）は単独で Gemma-2-2B より弱く、LLM 3 本入りの木に足しても効かない。Llama-3.2-3B は単独では Gemma-2-2B 並みだが、木との相関が高く効果は小さい
-- 大きいモデル（Gemma-2-9B）は単独で 0.006 良く、木に混ぜた効果も Llama の約 8 倍。Gemma-2-2B との相関は 0.966 で、同じ系統でも別の情報を持っている。5 fold をサーバーで回し始めた（exp050）
+- 大きいモデル（Gemma-2-9B）は単独で 0.006 良く、木に混ぜた効果も Llama の約 8 倍。Gemma-2-2B との相関は 0.966 で、同じ系統でも別の情報を持っている。Qwen3-8B も単独で 1.7B より 0.006 良いが、木に混ぜた効果は Gemma-2-9B の半分以下（1.7B と相関 0.946 で似ている）。Gemma-2-9B の 5 fold をサーバーで回し始めた（exp050）
 
 ## exp049：Llama-3.2-3B を 4 本目の LLM として特徴量に加える
 
