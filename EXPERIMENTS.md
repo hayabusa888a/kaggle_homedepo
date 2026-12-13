@@ -85,7 +85,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp047（LLM 単体） | 2026-12-11 | Gemma-2-2B の 5 つの fold の test 予測の平均（参考） | 0.41909 | 未提出 | `output/exp047/submission_llm_gemma2_only.csv` |
 | exp048 | 2026-12-12 | 4 本目の LLM の候補（Phi-2、Falcon3-3B、Llama-3.2-3B、Gemma-2-9B、Qwen3-8B）を fold 0 で評価。exp047 の木に混ぜた効果で判定 | 単独 Phi-2 0.43003・Falcon3 0.43107・Llama 0.42041・**Gemma-2-9B 0.41416**・Qwen3-8B 0.41788／木に混ぜて +0.00014・−0.00006・−0.00011・**−0.00087**・−0.00038 | — | [exp/exp048_fold0.ps1](exp/exp048_fold0.ps1) |
 | exp049（単体） | 2026-12-13 | exp047 の特徴量に 4 本目の LLM（Llama-3.2-3B、5 fold の OOF 0.42048）のスコアと相対値 3 列を加えた LightGBM 単体 | **0.41039** | 未提出 | `output/exp049/submission_all.csv` |
-| exp049（linear_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41043** | 未提出 | `output/exp049/submission_linear_trees.csv` |
+| exp049（linear_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41043** | **0.41229（Public 0.41517）** | `output/exp049/submission_linear_trees.csv` |
 | exp049（lgb_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41090 | 未提出 | `output/exp049/submission_lgb_trees.csv` |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
@@ -3042,3 +3042,4 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 
 - Llama を加えても CV は 0.0003 しか下がらなかった（Gemma-2-2B を加えたときは 0.001）。exp048 の fold 0 の判定（−0.00011）より大きいが、3B 前後の LLM を増やす効果は小さくなってきている
 - LLM を 1 本ずつ加えたときの linear_trees の CV：exp035 0.41656 → exp040（Qwen）0.41304 → exp043（+Granite）0.41171 → exp047（+Gemma-2-2B）0.41071 → exp049（+Llama）0.41043
+- LB（linear_trees）：Private **0.41229**（exp047 の 0.41253 から −0.00024）、Public 0.41517（0.41540 から −0.00023）。CV の改善（−0.00028）がほぼそのまま LB にも出た。CV→Private の差は +0.0019。メンターの最良（0.41180）まであと 0.00049
