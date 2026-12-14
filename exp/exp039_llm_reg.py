@@ -172,6 +172,7 @@ def main():
                    help="タイトルの後に入れる商品の情報（desc：説明文、attrs：属性。属性のない商品は説明文）")
     p.add_argument("--ckpt-every", type=int, default=300, help="学習の途中経過を何ステップごとに保存するか（0 で保存しない。中断後の再開用）")
     p.add_argument("--no-grad-ckpt", action="store_true", help="勾配チェックポイントを使わない（メモリを使って速くする）")
+    p.add_argument("--load-4bit", action="store_true", help="元のモデルの重みを 4bit で読み込む（QLoRA。exp052）")
     args = p.parse_args()
 
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
@@ -197,7 +198,14 @@ def main():
           f"(tokenize {time.time() - t0:.0f}s)", flush=True)
     y = train["relevance"].to_numpy(dtype=np.float32)
 
-    base = AutoModel.from_pretrained(args.model, dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
+    if args.load_4bit:  # 7〜8B を 8GB の GPU に載せるため、元の重みを 4bit に縮める（QLoRA。LoRA と線形層は bf16 のまま学習する）
+        from transformers import BitsAndBytesConfig
+        qcfg = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+                                  bnb_4bit_compute_dtype=torch.bfloat16)
+        base = AutoModel.from_pretrained(args.model, dtype=torch.bfloat16, attn_implementation="sdpa",
+                                         quantization_config=qcfg, device_map={"": 0})
+    else:
+        base = AutoModel.from_pretrained(args.model, dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
     base.config.use_cache = False
     if not args.no_grad_ckpt:
         base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -287,7 +295,8 @@ def main():
         torch.save(head.state_dict(), adapter_dir / "head.pt")
         ckpt_path.unlink(missing_ok=True)
     model.eval()
-    model = model.merge_and_unload()  # 予測の前に LoRA を本体に統合して速くする
+    if not args.load_4bit:  # 4bit の本体に統合すると丸め誤差で予測が崩れ、メモリも増えるため、4bit では統合しない
+        model = model.merge_and_unload()  # 予測の前に LoRA を本体に統合して速くする
     if not args.no_grad_ckpt:
         model.gradient_checkpointing_disable()
     torch.cuda.empty_cache()
