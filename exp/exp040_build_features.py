@@ -45,7 +45,11 @@ def main():
     oof = np.zeros(len(y), dtype=np.float32)
     for k in range(5):
         oof[folds == k] = np.load(LLM_DIR / f"oof_fold{k}.npy")
-    test_k = [np.load(LLM_DIR / f"test_fold{k}.npy") for k in range(5)]
+    # test の予測がない fold（exp050 の Gemma-2-9B は fold 2〜4 で test を予測しない）は、ある fold の平均で代える
+    have = {k: np.load(LLM_DIR / f"test_fold{k}.npy") for k in range(5) if (LLM_DIR / f"test_fold{k}.npy").exists()}
+    test_mean = np.mean(list(have.values()), axis=0)
+    test_k = [have.get(k, test_mean) for k in range(5)]
+    logger.info(f"test predictions from folds {sorted(have)}")
     logger.info(f"{COL} ({LLM_DIR.name}): standalone OOF rmse {np.sqrt(np.mean((np.clip(oof, 1, 3) - y) ** 2)):.5f}, "
                 + ", ".join(f"fold{k} {np.sqrt(np.mean((np.clip(oof[folds == k], 1, 3) - y[folds == k]) ** 2)):.5f}" for k in range(5)))
     cmp = [c for c in ["ft_ce_large_title_desc", "ft_ce_deberta_title_desc", "ft_ce_modernbert_title_desc", "llm_qwen3"] if c in names]
