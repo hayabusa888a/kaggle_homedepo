@@ -87,6 +87,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp049（単体） | 2026-12-13 | exp047 の特徴量に 4 本目の LLM（Llama-3.2-3B、5 fold の OOF 0.42048）のスコアと相対値 3 列を加えた LightGBM 単体 | **0.41039** | 未提出 | `output/exp049/submission_all.csv` |
 | exp049（linear_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41043** | **0.41229（Public 0.41517）** | `output/exp049/submission_linear_trees.csv` |
 | exp049（lgb_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41090 | 未提出 | `output/exp049/submission_lgb_trees.csv` |
+| exp051 | 2026-12-14 | exp049 の linear_trees に Gemma-2-9B（exp050 の終わった fold 0・1）の予測を線形に混ぜる。重みは fold 0・1 の行で決め、test は fold 0・1 のモデルの平均 | fold 0・1 の行で 0.40966 → **0.40867**（−0.00098） | 未提出 | `output/exp051/submission_linear_trees_llm_gemma2_9b.csv` |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -3043,3 +3044,16 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 - Llama を加えても CV は 0.0003 しか下がらなかった（Gemma-2-2B を加えたときは 0.001）。exp048 の fold 0 の判定（−0.00011）より大きいが、3B 前後の LLM を増やす効果は小さくなってきている
 - LLM を 1 本ずつ加えたときの linear_trees の CV：exp035 0.41656 → exp040（Qwen）0.41304 → exp043（+Granite）0.41171 → exp047（+Gemma-2-2B）0.41071 → exp049（+Llama）0.41043
 - LB（linear_trees）：Private **0.41229**（exp047 の 0.41253 から −0.00024）、Public 0.41517（0.41540 から −0.00023）。CV の改善（−0.00028）がほぼそのまま LB にも出た。CV→Private の差は +0.0019。メンターの最良（0.41180）まであと 0.00049
+
+## exp050：Gemma-2-9B を 5 fold で学習する（実行中）
+
+- サーバー（A40、熱で 210 MHz）で、Gemma-2-9B + LoRA の回帰を 5 fold で学習する（設定は exp039 と同じ、`--bucket`）
+- 1 fold に、学習約 16 時間 + test（16.7 万行）の予測約 11 時間かかる。test の予測は fold 0・1 のモデルの平均で足りると考え、fold 2〜4 は `--skip-test` に切り替えた（約 33 時間の短縮）
+- 単独（fold 0・1）：0.41416・0.41322
+
+## exp051：終わった fold だけで Gemma-2-9B を混ぜる
+
+- exp050 が終わる前に LB で確かめるため、exp049 の linear_trees（nested 版の OOF）と Gemma-2-9B の予測を線形に混ぜた（[exp/exp051_blend_partial.py](exp/exp051_blend_partial.py)）
+- 重みは fold 0・1 の行（29,628 行）で決めた：linear_trees 0.712、Gemma-2-9B 0.344、切片 −0.144。評価は検索語で半分に分けて入れ替える nested 方式
+- fold 0・1 の行で：linear_trees（再線形）0.40966 → 0.40867（−0.00098）。exp048 の fold 0 だけの判定（−0.00087）と同じくらい
+- test は fold 0・1 のモデルの予測の平均を使った。linear_trees との相関 0.997、平均 2.4110 → 2.4072
