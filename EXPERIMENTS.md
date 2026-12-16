@@ -87,6 +87,9 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp049（単体） | 2026-12-13 | exp047 の特徴量に 4 本目の LLM（Llama-3.2-3B、5 fold の OOF 0.42048）のスコアと相対値 3 列を加えた LightGBM 単体 | **0.41039** | 未提出 | `output/exp049/submission_all.csv` |
 | exp049（linear_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41043** | **0.41229（Public 0.41517）** | `output/exp049/submission_linear_trees.csv` |
 | exp049（lgb_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41090 | 未提出 | `output/exp049/submission_lgb_trees.csv` |
+| exp050（単体） | 2026-12-16 | exp049 の特徴量に 5 本目の LLM（Gemma-2-9B、5 fold の OOF 0.41345。test は fold 0・1 のモデルの平均）のスコアと相対値 3 列を加えた LightGBM 単体 | **0.40900** | 未提出 | `output/exp050/submission_all.csv` |
+| exp050（linear_trees） | 2026-12-16 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.40910**（fold 0・1 の行で nested 0.40830。exp051 は 0.40867） | 未提出 | `output/exp050/submission_linear_trees.csv` |
+| exp050（lgb_trees） | 2026-12-16 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.40968 | 未提出 | `output/exp050/submission_lgb_trees.csv` |
 | exp051 | 2026-12-14 | exp049 の linear_trees に Gemma-2-9B（exp050 の終わった fold 0・1）の予測を線形に混ぜる。重みは fold 0・1 の行で決め、test は fold 0・1 のモデルの平均 | fold 0・1 の行で 0.40966 → **0.40867**（−0.00098） | **0.41046（Public 0.41344）** | `output/exp051/submission_linear_trees_llm_gemma2_9b.csv` |
 | exp052 | 2026-12-16 | Qwen2.5-7B を 4bit（QLoRA）でノート PC に載せ、fold 0・1 だけ学習。exp051 と同じく exp049 の linear_trees に混ぜる | 単独 0.41856（fold 0・1）／混ぜて −0.00013。Gemma-2-9B 入りにさらに足すと −0.00001 | 未提出 | [exp/exp052_qlora.ps1](exp/exp052_qlora.ps1) |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
@@ -3046,11 +3049,30 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 - LLM を 1 本ずつ加えたときの linear_trees の CV：exp035 0.41656 → exp040（Qwen）0.41304 → exp043（+Granite）0.41171 → exp047（+Gemma-2-2B）0.41071 → exp049（+Llama）0.41043
 - LB（linear_trees）：Private **0.41229**（exp047 の 0.41253 から −0.00024）、Public 0.41517（0.41540 から −0.00023）。CV の改善（−0.00028）がほぼそのまま LB にも出た。CV→Private の差は +0.0019。メンターの最良（0.41180）まであと 0.00049
 
-## exp050：Gemma-2-9B を 5 fold で学習する（実行中）
+## exp050：Gemma-2-9B を 5 fold で学習し、特徴量に加える
 
 - サーバー（A40、熱で 210 MHz）で、Gemma-2-9B + LoRA の回帰を 5 fold で学習する（設定は exp039 と同じ、`--bucket`）
 - 1 fold に、学習約 16 時間 + test（16.7 万行）の予測約 11 時間かかる。test の予測は fold 0・1 のモデルの平均で足りると考え、fold 2〜4 は `--skip-test` に切り替えた（約 33 時間の短縮）
 - 単独（fold 0・1）：0.41416・0.41322
+- 2026-12-16 18:40 に全 fold が終わった。単独：fold 0〜4 = 0.41416・0.41322・0.41433・0.40948・0.41606、OOF 全体 **0.41345**（Llama-3.2-3B 0.42048、Gemma-2-2B 0.41909）
+- 相関：Qwen3-1.7B 0.939、v2-m3（タイトル + 説明文）0.898、DeBERTa 0.901、ModernBERT 0.887
+- [exp/exp050_pipeline.ps1](exp/exp050_pipeline.ps1)：exp049 の特徴量に `llm_gemma2_9b` と相対値 3 列を加え（数値 123 列）、LightGBM 単体、木の 11 メンバー、スタッキングを学習した（27 分）。test のスコアは fold 0・1 のモデルの予測の平均（fold 2〜4 は test を予測していないため。[exp/exp040_build_features.py](exp/exp040_build_features.py) が自動で平均に置き換える）
+
+| | CV（全行） | fold 0・1 の行 |
+|---|---|---|
+| exp049 linear_trees | 0.41043 | 0.40966（再線形） |
+| exp051（exp049 linear_trees + Gemma を最後に混ぜる） | 0.40937（5 fold で重みを決め直した参考値） | 0.40867 |
+| **exp050 linear_trees（Gemma を特徴量に）** | **0.40910** | **0.40830** |
+| exp050 linear_trees + Gemma をさらに最後に混ぜる | 0.40908 | 0.40829 |
+| exp050 LightGBM 単体（全部の列 / 数値だけ） | 0.40900 / 0.40715 | — |
+
+- 木のメンバーは 11 個すべてが exp049 より良くなった（lgb_base 0.41039 → 0.40933 など）。lgb_trees は 0.40968
+
+### 考察
+
+- 特徴量として入れると、最後に混ぜるだけ（exp051）より全行で 0.00027、fold 0・1 の行で 0.00037 良い。木が Gemma のスコアを他の特徴と組み合わせて使えている
+- exp050 にさらに Gemma を最後に混ぜても変わらない（−0.00002）。Gemma の情報は木に取り込まれている
+- 提出は exp050 の linear_trees。exp051（LB 0.41046）では LB の改善が CV の約 2 倍だったので、LB で exp051 を上回るかが見どころ
 
 ## exp051：終わった fold だけで Gemma-2-9B を混ぜる
 
