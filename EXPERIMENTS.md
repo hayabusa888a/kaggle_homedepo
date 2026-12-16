@@ -88,7 +88,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp049（linear_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.41043** | **0.41229（Public 0.41517）** | `output/exp049/submission_linear_trees.csv` |
 | exp049（lgb_trees） | 2026-12-13 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.41090 | 未提出 | `output/exp049/submission_lgb_trees.csv` |
 | exp050（単体） | 2026-12-16 | exp049 の特徴量に 5 本目の LLM（Gemma-2-9B、5 fold の OOF 0.41345。test は fold 0・1 のモデルの平均）のスコアと相対値 3 列を加えた LightGBM 単体 | **0.40900** | 未提出 | `output/exp050/submission_all.csv` |
-| exp050（linear_trees） | 2026-12-16 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.40910**（fold 0・1 の行で nested 0.40830。exp051 は 0.40867） | 未提出 | `output/exp050/submission_linear_trees.csv` |
+| exp050（linear_trees） | 2026-12-16 | 同じ特徴量の木の 11 メンバーの重み付き平均 | **0.40910**（fold 0・1 の行で nested 0.40830。exp051 は 0.40867） | 0.41063（Public 0.41353） | `output/exp050/submission_linear_trees.csv` |
 | exp050（lgb_trees） | 2026-12-16 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.40968 | 未提出 | `output/exp050/submission_lgb_trees.csv` |
 | exp051 | 2026-12-14 | exp049 の linear_trees に Gemma-2-9B（exp050 の終わった fold 0・1）の予測を線形に混ぜる。重みは fold 0・1 の行で決め、test は fold 0・1 のモデルの平均 | fold 0・1 の行で 0.40966 → **0.40867**（−0.00098） | **0.41046（Public 0.41344）** | `output/exp051/submission_linear_trees_llm_gemma2_9b.csv` |
 | exp052 | 2026-12-16 | Qwen2.5-7B を 4bit（QLoRA）でノート PC に載せ、fold 0・1 だけ学習。exp051 と同じく exp049 の linear_trees に混ぜる | 単独 0.41856（fold 0・1）／混ぜて −0.00013。Gemma-2-9B 入りにさらに足すと −0.00001 | 未提出 | [exp/exp052_qlora.ps1](exp/exp052_qlora.ps1) |
@@ -3073,6 +3073,9 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 - 特徴量として入れると、最後に混ぜるだけ（exp051）より全行で 0.00027、fold 0・1 の行で 0.00037 良い。木が Gemma のスコアを他の特徴と組み合わせて使えている
 - exp050 にさらに Gemma を最後に混ぜても変わらない（−0.00002）。Gemma の情報は木に取り込まれている
 - 提出は exp050 の linear_trees。exp051（LB 0.41046）では LB の改善が CV の約 2 倍だったので、LB で exp051 を上回るかが見どころ
+- **LB：Private 0.41063、Public 0.41353**。exp049（0.41229 / 0.41517）からは −0.00166 / −0.00164 と大きく改善したが、exp051（0.41046 / 0.41344）よりわずかに悪い（+0.00017 / +0.00009）。CV では exp050 が 0.00027 良かったので、CV と LB の順位が逆転した
+- test の Gemma のスコア（fold 0・1 のモデルの平均）は、標準偏差 0.3275 で、1 つのモデル（0.3333・0.3255）とほとんど変わらない（2 つのモデルの相関 0.976）。exp024 で問題にした「train は 1 つのモデル、test は平均」の差は小さく、逆転の主な原因とは考えにくい
+- 差は 0.0001〜0.0002 と小さく、LB の誤差の範囲とも言える。exp051 の LB の改善が CV の 2 倍だったこと自体が、たまたま有利に出た可能性もある
 
 ## exp051：終わった fold だけで Gemma-2-9B を混ぜる
 
