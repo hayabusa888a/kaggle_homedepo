@@ -7,6 +7,7 @@
 param([string]$Models = "mistralai/Mistral-7B-v0.3=llm_mistral7b_4bit")
 Set-Location (Split-Path $PSScriptRoot -Parent)
 $env:PYTHONIOENCODING = "utf-8"; $env:HF_HUB_DISABLE_SYMLINKS_WARNING = "1"
+$env:HF_HUB_DISABLE_XET = "1"  # Xet 方式のダウンロードが 0 バイトのまま止まったため、従来の HTTP で取る
 $log = "output/exp053_log.txt"
 function Write-Log { process { "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $_" | Out-File -FilePath $log -Append -Encoding utf8 } }
 $dirs = @()
