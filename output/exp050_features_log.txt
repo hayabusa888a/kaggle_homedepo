@@ -1,0 +1,7 @@
+2026-12-16 19:07:02 test predictions from folds [0, 1]
+2026-12-16 19:07:02 llm_gemma2_9b (llm_gemma2_9b): standalone OOF rmse 0.41345, fold0 0.41416, fold1 0.41322, fold2 0.41433, fold3 0.40948, fold4 0.41606
+2026-12-16 19:07:04 corr(llm_gemma2_9b, ft_ce_large_title_desc) = 0.8980
+2026-12-16 19:07:04 corr(llm_gemma2_9b, ft_ce_deberta_title_desc) = 0.9005
+2026-12-16 19:07:04 corr(llm_gemma2_9b, ft_ce_modernbert_title_desc) = 0.8867
+2026-12-16 19:07:04 corr(llm_gemma2_9b, llm_qwen3) = 0.9392
+2026-12-16 19:07:55 saved: C:\kaggle_homedepo\data\features\exp050 (n_dense 123)

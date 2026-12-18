@@ -1,0 +1,6 @@
+2026-12-11 05:33:45 llm_gemma2 (llm_gemma2_2b): standalone OOF rmse 0.41909, fold0 0.42000, fold1 0.41945, fold2 0.41788, fold3 0.41664, fold4 0.42145
+2026-12-11 05:33:47 corr(llm_gemma2, ft_ce_large_title_desc) = 0.8905
+2026-12-11 05:33:47 corr(llm_gemma2, ft_ce_deberta_title_desc) = 0.8896
+2026-12-11 05:33:47 corr(llm_gemma2, ft_ce_modernbert_title_desc) = 0.8802
+2026-12-11 05:33:47 corr(llm_gemma2, llm_qwen3) = 0.9393
+2026-12-11 05:34:27 saved: C:\kaggle_homedepo\data\features\exp047 (n_dense 115)

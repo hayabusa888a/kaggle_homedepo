@@ -1,0 +1,114 @@
+2026-12-13 03:11:46 members: 15
+2026-12-13 03:11:47 single CV rmse / corr with lgb_base:
+                    rmse  corr_lgb_base
+xgb_d4           0.41053        0.99783
+lgb_base         0.41058        1.00000
+lgb_seed7_ff025  0.41060        0.99841
+lgb_num_emb      0.41062        0.99875
+cat_d6           0.41100        0.99714
+xgb_d6           0.41101        0.99605
+lgb_huber        0.41111        0.99815
+lgb_leaves63     0.41117        0.99698
+cat_d8           0.41128        0.99647
+lgb_class        0.41209        0.99472
+lgb_l1           0.41697        0.98515
+llm_gemma2       0.41909        0.96954
+llm_llama32      0.42048        0.96430
+llm_qwen3        0.42400        0.95232
+llm_granite      0.42683        0.94956
+2026-12-13 03:11:52 linear_trees: nested CV 0.41043, weights:
+xgb_d4             0.3656
+lgb_base           0.2091
+xgb_d6             0.1537
+lgb_seed7_ff025    0.1115
+lgb_huber          0.0694
+lgb_num_emb        0.0529
+cat_d6             0.0378
+2026-12-13 03:11:54 lgb_trees: nested CV 0.41090, best_iteration 520, gain share:
+xgb_d4             0.2429
+lgb_seed7_ff025    0.1709
+xgb_d6             0.1475
+lgb_base           0.1141
+lgb_num_emb        0.1101
+cat_d6             0.0918
+lgb_huber          0.0557
+lgb_leaves63       0.0355
+lgb_class          0.0103
+cat_d8             0.0082
+meta_uid           0.0034
+meta_q_size        0.0022
+meta_ft_range      0.0021
+meta_ft_std        0.0017
+lgb_l1             0.0016
+2026-12-13 03:11:57 lgb_nouid_trees: nested CV 0.41096, best_iteration 484, gain share:
+xgb_d4                    0.2763
+xgb_d6                    0.1671
+lgb_seed7_ff025           0.1666
+lgb_num_emb               0.1181
+lgb_base                  0.0907
+cat_d6                    0.0699
+lgb_huber                 0.0567
+lgb_leaves63              0.0297
+cat_d8                    0.0092
+lgb_class                 0.0056
+meta_q_size               0.0025
+meta_ft_range             0.0020
+lgb_l1                    0.0018
+meta_ft_std               0.0017
+meta_ratio_match_title    0.0011
+2026-12-13 03:11:58 linear_all: nested CV 0.41043, weights:
+xgb_d4             0.3656
+lgb_base           0.2092
+xgb_d6             0.1537
+lgb_seed7_ff025    0.1114
+lgb_huber          0.0696
+lgb_num_emb        0.0528
+cat_d6             0.0376
+2026-12-13 03:12:00 lgb_all: nested CV 0.41096, best_iteration 481, gain share:
+xgb_d4             0.2640
+xgb_d6             0.1840
+lgb_seed7_ff025    0.1565
+lgb_base           0.1109
+lgb_num_emb        0.1018
+lgb_huber          0.0625
+cat_d6             0.0587
+lgb_leaves63       0.0292
+cat_d8             0.0109
+lgb_class          0.0054
+meta_uid           0.0027
+meta_q_size        0.0021
+lgb_l1             0.0018
+meta_ft_range      0.0017
+llm_llama32        0.0015
+2026-12-13 03:12:03 lgb_nouid_all: nested CV 0.41093, best_iteration 464, gain share:
+xgb_d4             0.2615
+xgb_d6             0.1645
+lgb_seed7_ff025    0.1472
+lgb_base           0.1104
+lgb_num_emb        0.0950
+cat_d6             0.0921
+lgb_huber          0.0656
+lgb_leaves63       0.0378
+cat_d8             0.0096
+lgb_class          0.0027
+meta_q_size        0.0023
+llm_llama32        0.0017
+meta_ft_range      0.0016
+meta_ft_std        0.0015
+lgb_l1             0.0014
+2026-12-13 03:12:04 summary:
+           method  n_members  nested_cv  test_mean  rmse_vs_exp033_test
+     linear_trees         11    0.41043    2.41099              0.07304
+        lgb_trees         11    0.41090    2.41059              0.07864
+  lgb_nouid_trees         11    0.41096    2.41056              0.07780
+       linear_all         15    0.41043    2.41100              0.07304
+          lgb_all         15    0.41096    2.40974              0.07971
+    lgb_nouid_all         15    0.41093    2.41052              0.07865
+lgb_base (single)          1    0.41058    2.41047              0.07445
+2026-12-13 03:12:04 test pred mean by product_uid:
+                  lgb_base  linear_trees  lgb_trees  lgb_nouid_trees  linear_all  lgb_all  lgb_nouid_all
+(100000, 150000]    2.4417        2.4423     2.4454           2.4438      2.4423   2.4452         2.4436
+(150000, 180000]    2.3741        2.3751     2.3719           2.3735      2.3751   2.3718         2.3737
+(180000, 195000]    2.2812        2.2822     2.2728           2.2772      2.2822   2.2724         2.2777
+(195000, 206650]    2.2833        2.2844     2.2757           2.2794      2.2844   2.2749         2.2800
+(206650, 300000]    2.4663        2.4654     2.4625           2.4622      2.4654   2.4568         2.4620

@@ -1,0 +1,510 @@
+﻿2026-12-11 19:55:53 start: llama fold 0
+2026-12-11 19:56:41 device=NVIDIA GeForce RTX 5070 Laptop GPU fold=0 train=59253 valid=14814 test=166693 tokens mean=205 max=256 at_limit=33.0% (tokenize 25s)
+2026-12-11 19:56:50 trainable params: lora 24.3M + head 3073 / base 3237M
+2026-12-11 19:56:50 fold 0: loaded trained weights from data\processed\llm_llama32_3b\lora_fold0
+2026-12-11 19:56:50 fold 0: train done 0.0min bucket=True pad_eff=0.000
+2026-12-11 20:00:14 predict valid 4008/14814 elapsed 3.4min eta 9.1min
+2026-12-11 20:03:15 predict valid 8008/14814 elapsed 6.4min eta 5.4min
+2026-12-11 20:05:26 predict valid 12008/14814 elapsed 8.6min eta 2.0min
+2026-12-11 20:06:31 fold 0: valid rmse=0.42043 (clip 1-3) pred_mean=2.398 pred_std=0.3265 pearson=0.6269
+2026-12-11 20:09:57 predict test 4008/166693 elapsed 3.4min eta 139.2min
+2026-12-11 20:13:22 predict test 8008/166693 elapsed 6.8min eta 135.7min
+2026-12-11 20:16:47 predict test 12008/166693 elapsed 10.3min eta 132.3min
+2026-12-11 20:20:13 predict test 16008/166693 elapsed 13.7min eta 128.9min
+2026-12-11 20:23:39 predict test 20008/166693 elapsed 17.1min eta 125.5min
+2026-12-11 20:27:04 predict test 24008/166693 elapsed 20.5min eta 122.1min
+2026-12-11 20:30:30 predict test 28008/166693 elapsed 24.0min eta 118.7min
+2026-12-11 20:33:55 predict test 32008/166693 elapsed 27.4min eta 115.3min
+2026-12-11 20:37:21 predict test 36008/166693 elapsed 30.8min eta 111.9min
+2026-12-11 20:40:47 predict test 40008/166693 elapsed 34.3min eta 108.5min
+2026-12-11 20:44:12 predict test 44008/166693 elapsed 37.7min eta 105.0min
+2026-12-11 20:47:37 predict test 48008/166693 elapsed 41.1min eta 101.6min
+2026-12-11 20:51:03 predict test 52008/166693 elapsed 44.5min eta 98.2min
+2026-12-11 20:54:28 predict test 56008/166693 elapsed 47.9min eta 94.7min
+2026-12-11 20:57:52 predict test 60008/166693 elapsed 51.3min eta 91.3min
+2026-12-11 21:01:12 predict test 64008/166693 elapsed 54.7min eta 87.7min
+2026-12-11 21:04:16 predict test 68008/166693 elapsed 57.8min eta 83.8min
+2026-12-11 21:07:18 predict test 72008/166693 elapsed 60.8min eta 79.9min
+2026-12-11 21:10:15 predict test 76008/166693 elapsed 63.7min eta 76.0min
+2026-12-11 21:13:06 predict test 80008/166693 elapsed 66.6min eta 72.1min
+2026-12-11 21:15:54 predict test 84008/166693 elapsed 69.4min eta 68.3min
+2026-12-11 21:18:36 predict test 88008/166693 elapsed 72.1min eta 64.4min
+2026-12-11 21:21:14 predict test 92008/166693 elapsed 74.7min eta 60.7min
+2026-12-11 21:23:51 predict test 96008/166693 elapsed 77.3min eta 56.9min
+2026-12-11 21:26:20 predict test 100008/166693 elapsed 79.8min eta 53.2min
+2026-12-11 21:28:39 predict test 104008/166693 elapsed 82.1min eta 49.5min
+2026-12-11 21:30:56 predict test 108008/166693 elapsed 84.4min eta 45.9min
+2026-12-11 21:33:11 predict test 112008/166693 elapsed 86.7min eta 42.3min
+2026-12-11 21:35:20 predict test 116008/166693 elapsed 88.8min eta 38.8min
+2026-12-11 21:37:27 predict test 120008/166693 elapsed 90.9min eta 35.4min
+2026-12-11 21:39:32 predict test 124008/166693 elapsed 93.0min eta 32.0min
+2026-12-11 21:41:34 predict test 128008/166693 elapsed 95.0min eta 28.7min
+2026-12-11 21:43:30 predict test 132008/166693 elapsed 97.0min eta 25.5min
+2026-12-11 21:45:24 predict test 136008/166693 elapsed 98.9min eta 22.3min
+2026-12-11 21:47:14 predict test 140008/166693 elapsed 100.7min eta 19.2min
+2026-12-11 21:48:57 predict test 144008/166693 elapsed 102.4min eta 16.1min
+2026-12-11 21:50:36 predict test 148008/166693 elapsed 104.1min eta 13.1min
+2026-12-11 21:52:13 predict test 152008/166693 elapsed 105.7min eta 10.2min
+2026-12-11 21:53:46 predict test 156008/166693 elapsed 107.2min eta 7.3min
+2026-12-11 21:55:14 predict test 160008/166693 elapsed 108.7min eta 4.5min
+2026-12-11 21:56:36 predict test 164008/166693 elapsed 110.1min eta 1.8min
+2026-12-11 21:57:24 fold 0: done, valid rmse=0.42043 test_mean=2.428 total 120.6min gpu_mem_peak=6.4GB
+2026-12-11 21:57:26 done: llama fold 0
+2026-12-11 21:57:26 start: llama fold 1
+2026-12-11 21:58:01 device=NVIDIA GeForce RTX 5070 Laptop GPU fold=1 train=59253 valid=14814 test=166693 tokens mean=205 max=256 at_limit=33.0% (tokenize 24s)
+2026-12-11 21:58:10 trainable params: lora 24.3M + head 3073 / base 3237M
+2026-12-11 22:02:11 step 100/3704 loss(mse) 0.2992 rmse 0.5470 elapsed 4.0min eta 145.1min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:06:20 step 200/3704 loss(mse) 0.2699 rmse 0.5195 elapsed 8.2min eta 143.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 22:10:39 step 300/3704 loss(mse) 0.2229 rmse 0.4721 elapsed 12.5min eta 141.7min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:14:47 step 400/3704 loss(mse) 0.2273 rmse 0.4768 elapsed 16.6min eta 137.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:18:51 step 500/3704 loss(mse) 0.2254 rmse 0.4747 elapsed 20.7min eta 132.6min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:23:00 step 600/3704 loss(mse) 0.2290 rmse 0.4786 elapsed 24.8min eta 128.5min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:27:10 step 700/3704 loss(mse) 0.2126 rmse 0.4611 elapsed 29.0min eta 124.5min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 22:31:23 step 800/3704 loss(mse) 0.2184 rmse 0.4673 elapsed 33.2min eta 120.6min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:35:31 step 900/3704 loss(mse) 0.1965 rmse 0.4433 elapsed 37.4min eta 116.4min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:39:49 step 1000/3704 loss(mse) 0.2087 rmse 0.4568 elapsed 41.6min eta 112.6min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:43:57 step 1100/3704 loss(mse) 0.1987 rmse 0.4457 elapsed 45.8min eta 108.4min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:48:07 step 1200/3704 loss(mse) 0.2087 rmse 0.4569 elapsed 49.9min eta 104.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 22:52:11 step 1300/3704 loss(mse) 0.1895 rmse 0.4353 elapsed 54.0min eta 99.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 22:56:13 step 1400/3704 loss(mse) 0.2076 rmse 0.4556 elapsed 58.1min eta 95.5min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:00:20 step 1500/3704 loss(mse) 0.1915 rmse 0.4376 elapsed 62.2min eta 91.4min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:04:29 step 1600/3704 loss(mse) 0.2056 rmse 0.4534 elapsed 66.3min eta 87.2min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:08:43 step 1700/3704 loss(mse) 0.2074 rmse 0.4555 elapsed 70.6min eta 83.2min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:13:00 step 1800/3704 loss(mse) 0.1869 rmse 0.4323 elapsed 74.8min eta 79.2min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:17:11 step 1900/3704 loss(mse) 0.1843 rmse 0.4293 elapsed 79.0min eta 75.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:21:21 step 2000/3704 loss(mse) 0.1835 rmse 0.4284 elapsed 83.2min eta 70.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:25:32 step 2100/3704 loss(mse) 0.1910 rmse 0.4371 elapsed 87.4min eta 66.7min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:29:46 step 2200/3704 loss(mse) 0.1743 rmse 0.4175 elapsed 91.6min eta 62.6min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:33:54 step 2300/3704 loss(mse) 0.1885 rmse 0.4342 elapsed 95.7min eta 58.4min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:38:09 step 2400/3704 loss(mse) 0.1802 rmse 0.4245 elapsed 100.0min eta 54.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:42:17 step 2500/3704 loss(mse) 0.1846 rmse 0.4297 elapsed 104.1min eta 50.1min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:46:27 step 2600/3704 loss(mse) 0.1834 rmse 0.4282 elapsed 108.3min eta 46.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-11 23:50:41 step 2700/3704 loss(mse) 0.1822 rmse 0.4268 elapsed 112.5min eta 41.8min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 23:54:54 step 2800/3704 loss(mse) 0.1764 rmse 0.4200 elapsed 116.7min eta 37.7min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-11 23:59:00 step 2900/3704 loss(mse) 0.1719 rmse 0.4146 elapsed 120.8min eta 33.5min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:03:09 step 3000/3704 loss(mse) 0.1872 rmse 0.4326 elapsed 125.0min eta 29.3min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:07:22 step 3100/3704 loss(mse) 0.1769 rmse 0.4206 elapsed 129.2min eta 25.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:11:25 step 3200/3704 loss(mse) 0.1740 rmse 0.4171 elapsed 133.2min eta 21.0min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:15:43 step 3300/3704 loss(mse) 0.1812 rmse 0.4257 elapsed 137.6min eta 16.8min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:20:00 step 3400/3704 loss(mse) 0.1745 rmse 0.4178 elapsed 141.8min eta 12.7min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:24:23 step 3500/3704 loss(mse) 0.1758 rmse 0.4192 elapsed 146.2min eta 8.5min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:28:33 step 3600/3704 loss(mse) 0.1726 rmse 0.4155 elapsed 150.4min eta 4.3min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:32:37 step 3700/3704 loss(mse) 0.1740 rmse 0.4171 elapsed 154.5min eta 0.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:32:48 step 3704/3704 loss(mse) 0.1795 rmse 0.4237 elapsed 154.6min eta 0.0min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 00:32:48 fold 1: train done 154.6min bucket=True pad_eff=0.995
+2026-12-12 00:36:17 predict valid 4008/14814 elapsed 3.4min eta 9.2min
+2026-12-12 00:39:21 predict valid 8008/14814 elapsed 6.5min eta 5.5min
+2026-12-12 00:41:33 predict valid 12008/14814 elapsed 8.7min eta 2.0min
+2026-12-12 00:42:39 fold 1: valid rmse=0.42052 (clip 1-3) pred_mean=2.365 pred_std=0.3300 pearson=0.6175
+2026-12-12 00:46:05 predict test 4008/166693 elapsed 3.4min eta 139.1min
+2026-12-12 00:49:30 predict test 8008/166693 elapsed 6.8min eta 135.7min
+2026-12-12 00:52:55 predict test 12008/166693 elapsed 10.3min eta 132.3min
+2026-12-12 00:56:20 predict test 16008/166693 elapsed 13.7min eta 128.8min
+2026-12-12 00:59:45 predict test 20008/166693 elapsed 17.1min eta 125.4min
+2026-12-12 01:03:11 predict test 24008/166693 elapsed 20.5min eta 122.0min
+2026-12-12 01:06:36 predict test 28008/166693 elapsed 24.0min eta 118.6min
+2026-12-12 01:10:02 predict test 32008/166693 elapsed 27.4min eta 115.2min
+2026-12-12 01:13:27 predict test 36008/166693 elapsed 30.8min eta 111.8min
+2026-12-12 01:16:53 predict test 40008/166693 elapsed 34.2min eta 108.4min
+2026-12-12 01:20:18 predict test 44008/166693 elapsed 37.6min eta 105.0min
+2026-12-12 01:23:43 predict test 48008/166693 elapsed 41.1min eta 101.5min
+2026-12-12 01:27:08 predict test 52008/166693 elapsed 44.5min eta 98.1min
+2026-12-12 01:30:34 predict test 56008/166693 elapsed 47.9min eta 94.7min
+2026-12-12 01:33:57 predict test 60008/166693 elapsed 51.3min eta 91.2min
+2026-12-12 01:37:18 predict test 64008/166693 elapsed 54.6min eta 87.7min
+2026-12-12 01:40:23 predict test 68008/166693 elapsed 57.7min eta 83.8min
+2026-12-12 01:43:24 predict test 72008/166693 elapsed 60.8min eta 79.9min
+2026-12-12 01:46:21 predict test 76008/166693 elapsed 63.7min eta 76.0min
+2026-12-12 01:49:12 predict test 80008/166693 elapsed 66.6min eta 72.1min
+2026-12-12 01:52:00 predict test 84008/166693 elapsed 69.3min eta 68.3min
+2026-12-12 01:54:41 predict test 88008/166693 elapsed 72.0min eta 64.4min
+2026-12-12 01:57:20 predict test 92008/166693 elapsed 74.7min eta 60.6min
+2026-12-12 01:59:56 predict test 96008/166693 elapsed 77.3min eta 56.9min
+2026-12-12 02:02:25 predict test 100008/166693 elapsed 79.8min eta 53.2min
+2026-12-12 02:04:44 predict test 104008/166693 elapsed 82.1min eta 49.5min
+2026-12-12 02:07:01 predict test 108008/166693 elapsed 84.4min eta 45.8min
+2026-12-12 02:09:16 predict test 112008/166693 elapsed 86.6min eta 42.3min
+2026-12-12 02:11:25 predict test 116008/166693 elapsed 88.8min eta 38.8min
+2026-12-12 02:13:32 predict test 120008/166693 elapsed 90.9min eta 35.4min
+2026-12-12 02:15:36 predict test 124008/166693 elapsed 93.0min eta 32.0min
+2026-12-12 02:17:37 predict test 128008/166693 elapsed 95.0min eta 28.7min
+2026-12-12 02:19:32 predict test 132008/166693 elapsed 96.9min eta 25.5min
+2026-12-12 02:21:26 predict test 136008/166693 elapsed 98.8min eta 22.3min
+2026-12-12 02:23:16 predict test 140008/166693 elapsed 100.6min eta 19.2min
+2026-12-12 02:24:59 predict test 144008/166693 elapsed 102.3min eta 16.1min
+2026-12-12 02:26:37 predict test 148008/166693 elapsed 104.0min eta 13.1min
+2026-12-12 02:28:14 predict test 152008/166693 elapsed 105.6min eta 10.2min
+2026-12-12 02:29:47 predict test 156008/166693 elapsed 107.1min eta 7.3min
+2026-12-12 02:31:15 predict test 160008/166693 elapsed 108.6min eta 4.5min
+2026-12-12 02:32:36 predict test 164008/166693 elapsed 110.0min eta 1.8min
+2026-12-12 02:33:24 fold 1: done, valid rmse=0.42052 test_mean=2.406 total 275.2min gpu_mem_peak=7.3GB
+2026-12-12 02:33:26 done: llama fold 1
+2026-12-12 02:33:26 start: llama fold 2
+2026-12-12 02:34:10 device=NVIDIA GeForce RTX 5070 Laptop GPU fold=2 train=59254 valid=14813 test=166693 tokens mean=205 max=256 at_limit=33.0% (tokenize 24s)
+2026-12-12 02:34:19 trainable params: lora 24.3M + head 3073 / base 3237M
+2026-12-12 02:38:20 step 100/3704 loss(mse) 0.2733 rmse 0.5227 elapsed 4.0min eta 144.4min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 02:42:29 step 200/3704 loss(mse) 0.2752 rmse 0.5246 elapsed 8.2min eta 143.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 02:46:46 step 300/3704 loss(mse) 0.2177 rmse 0.4666 elapsed 12.4min eta 141.2min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 02:50:52 step 400/3704 loss(mse) 0.2407 rmse 0.4906 elapsed 16.6min eta 136.7min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 02:54:55 step 500/3704 loss(mse) 0.2062 rmse 0.4541 elapsed 20.6min eta 132.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 02:59:02 step 600/3704 loss(mse) 0.2012 rmse 0.4486 elapsed 24.7min eta 127.8min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:03:11 step 700/3704 loss(mse) 0.2231 rmse 0.4723 elapsed 28.9min eta 123.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:07:24 step 800/3704 loss(mse) 0.2084 rmse 0.4565 elapsed 33.1min eta 120.1min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:11:31 step 900/3704 loss(mse) 0.2142 rmse 0.4629 elapsed 37.2min eta 115.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:15:48 step 1000/3704 loss(mse) 0.2125 rmse 0.4610 elapsed 41.5min eta 112.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 03:19:57 step 1100/3704 loss(mse) 0.2151 rmse 0.4638 elapsed 45.6min eta 108.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:24:07 step 1200/3704 loss(mse) 0.2052 rmse 0.4530 elapsed 49.8min eta 103.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:28:10 step 1300/3704 loss(mse) 0.2010 rmse 0.4484 elapsed 53.9min eta 99.6min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:32:12 step 1400/3704 loss(mse) 0.1984 rmse 0.4454 elapsed 57.9min eta 95.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:36:19 step 1500/3704 loss(mse) 0.1926 rmse 0.4388 elapsed 62.0min eta 91.1min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:40:27 step 1600/3704 loss(mse) 0.1866 rmse 0.4319 elapsed 66.1min eta 87.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:44:40 step 1700/3704 loss(mse) 0.1854 rmse 0.4306 elapsed 70.4min eta 82.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:48:55 step 1800/3704 loss(mse) 0.1877 rmse 0.4332 elapsed 74.6min eta 78.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:53:06 step 1900/3704 loss(mse) 0.1944 rmse 0.4409 elapsed 78.8min eta 74.8min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 03:57:17 step 2000/3704 loss(mse) 0.1933 rmse 0.4396 elapsed 83.0min eta 70.7min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:01:28 step 2100/3704 loss(mse) 0.1785 rmse 0.4225 elapsed 87.1min eta 66.6min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:05:41 step 2200/3704 loss(mse) 0.1889 rmse 0.4346 elapsed 91.4min eta 62.5min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:09:48 step 2300/3704 loss(mse) 0.1819 rmse 0.4265 elapsed 95.5min eta 58.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:14:01 step 2400/3704 loss(mse) 0.1894 rmse 0.4352 elapsed 99.7min eta 54.2min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:18:08 step 2500/3704 loss(mse) 0.1959 rmse 0.4426 elapsed 103.8min eta 50.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:22:18 step 2600/3704 loss(mse) 0.1756 rmse 0.4190 elapsed 108.0min eta 45.8min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:26:32 step 2700/3704 loss(mse) 0.1760 rmse 0.4196 elapsed 112.2min eta 41.7min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:30:43 step 2800/3704 loss(mse) 0.1787 rmse 0.4227 elapsed 116.4min eta 37.6min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:34:49 step 2900/3704 loss(mse) 0.1842 rmse 0.4292 elapsed 120.5min eta 33.4min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:38:58 step 3000/3704 loss(mse) 0.1777 rmse 0.4216 elapsed 124.6min eta 29.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:43:11 step 3100/3704 loss(mse) 0.1721 rmse 0.4149 elapsed 128.9min eta 25.1min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:47:13 step 3200/3704 loss(mse) 0.1704 rmse 0.4127 elapsed 132.9min eta 20.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 04:51:32 step 3300/3704 loss(mse) 0.1729 rmse 0.4158 elapsed 137.2min eta 16.8min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 04:55:49 step 3400/3704 loss(mse) 0.1886 rmse 0.4343 elapsed 141.5min eta 12.7min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 05:00:09 step 3500/3704 loss(mse) 0.1661 rmse 0.4075 elapsed 145.8min eta 8.5min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 05:04:18 step 3600/3704 loss(mse) 0.1695 rmse 0.4118 elapsed 150.0min eta 4.3min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 14:45:29 skip: llama fold 0 (done)
+2026-12-12 14:45:29 skip: llama fold 1 (done)
+2026-12-12 14:45:29 start: llama fold 2
+2026-12-12 14:46:23 device=NVIDIA GeForce RTX 5070 Laptop GPU fold=2 train=59254 valid=14813 test=166693 tokens mean=205 max=256 at_limit=33.0% (tokenize 24s)
+2026-12-12 14:46:33 trainable params: lora 24.3M + head 3073 / base 3237M
+2026-12-12 14:46:33 fold 2: resumed from step 3600/3704
+2026-12-12 14:52:32 step 3700/3704 loss(mse) 0.1614 rmse 0.4017 elapsed 6.0min eta 0.2min gpu_mem_peak=7.4GB pad_eff=0.994
+2026-12-12 14:52:50 step 3704/3704 loss(mse) 0.1883 rmse 0.4339 elapsed 6.3min eta 0.0min gpu_mem_peak=7.4GB pad_eff=0.994
+2026-12-12 14:52:50 fold 2: train done 6.3min bucket=True pad_eff=0.994
+2026-12-12 14:56:17 predict valid 4008/14813 elapsed 3.4min eta 9.2min
+2026-12-12 14:59:22 predict valid 8008/14813 elapsed 6.5min eta 5.5min
+2026-12-12 15:01:35 predict valid 12008/14813 elapsed 8.7min eta 2.0min
+2026-12-12 15:02:41 fold 2: valid rmse=0.42082 (clip 1-3) pred_mean=2.389 pred_std=0.3446 pearson=0.6147
+2026-12-12 15:06:08 predict test 4008/166693 elapsed 3.5min eta 140.3min
+2026-12-12 15:09:35 predict test 8008/166693 elapsed 6.9min eta 136.9min
+2026-12-12 15:13:06 predict test 12008/166693 elapsed 10.4min eta 134.2min
+2026-12-12 15:16:33 predict test 16008/166693 elapsed 13.9min eta 130.5min
+2026-12-12 15:19:59 predict test 20008/166693 elapsed 17.3min eta 126.8min
+2026-12-12 15:23:25 predict test 24008/166693 elapsed 20.7min eta 123.2min
+2026-12-12 15:26:51 predict test 28008/166693 elapsed 24.2min eta 119.7min
+2026-12-12 15:30:17 predict test 32008/166693 elapsed 27.6min eta 116.1min
+2026-12-12 15:33:44 predict test 36008/166693 elapsed 31.1min eta 112.7min
+2026-12-12 15:37:10 predict test 40008/166693 elapsed 34.5min eta 109.2min
+2026-12-12 15:40:37 predict test 44008/166693 elapsed 37.9min eta 105.7min
+2026-12-12 15:44:03 predict test 48008/166693 elapsed 41.4min eta 102.3min
+2026-12-12 15:47:29 predict test 52008/166693 elapsed 44.8min eta 98.8min
+2026-12-12 15:50:55 predict test 56008/166693 elapsed 48.2min eta 95.3min
+2026-12-12 15:54:19 predict test 60008/166693 elapsed 51.6min eta 91.8min
+2026-12-12 15:57:39 predict test 64008/166693 elapsed 55.0min eta 88.2min
+2026-12-12 16:00:44 predict test 68008/166693 elapsed 58.0min eta 84.2min
+2026-12-12 16:03:46 predict test 72008/166693 elapsed 61.1min eta 80.3min
+2026-12-12 16:06:43 predict test 76008/166693 elapsed 64.0min eta 76.4min
+2026-12-12 16:09:34 predict test 80008/166693 elapsed 66.9min eta 72.5min
+2026-12-12 16:12:22 predict test 84008/166693 elapsed 69.7min eta 68.6min
+2026-12-12 16:15:03 predict test 88008/166693 elapsed 72.4min eta 64.7min
+2026-12-12 16:17:42 predict test 92008/166693 elapsed 75.0min eta 60.9min
+2026-12-12 16:20:18 predict test 96008/166693 elapsed 77.6min eta 57.2min
+2026-12-12 16:22:48 predict test 100008/166693 elapsed 80.1min eta 53.4min
+2026-12-12 16:25:07 predict test 104008/166693 elapsed 82.4min eta 49.7min
+2026-12-12 16:27:25 predict test 108008/166693 elapsed 84.7min eta 46.0min
+2026-12-12 16:29:41 predict test 112008/166693 elapsed 87.0min eta 42.5min
+2026-12-12 16:31:53 predict test 116008/166693 elapsed 89.2min eta 39.0min
+2026-12-12 16:34:01 predict test 120008/166693 elapsed 91.3min eta 35.5min
+2026-12-12 16:36:10 predict test 124008/166693 elapsed 93.5min eta 32.2min
+2026-12-12 16:38:21 predict test 128008/166693 elapsed 95.7min eta 28.9min
+2026-12-12 16:40:25 predict test 132008/166693 elapsed 97.7min eta 25.7min
+2026-12-12 16:42:27 predict test 136008/166693 elapsed 99.8min eta 22.5min
+2026-12-12 16:44:26 predict test 140008/166693 elapsed 101.7min eta 19.4min
+2026-12-12 16:46:16 predict test 144008/166693 elapsed 103.6min eta 16.3min
+2026-12-12 16:48:02 predict test 148008/166693 elapsed 105.3min eta 13.3min
+2026-12-12 16:49:46 predict test 152008/166693 elapsed 107.1min eta 10.3min
+2026-12-12 16:51:25 predict test 156008/166693 elapsed 108.7min eta 7.4min
+2026-12-12 16:52:59 predict test 160008/166693 elapsed 110.3min eta 4.6min
+2026-12-12 16:54:27 predict test 164008/166693 elapsed 111.8min eta 1.8min
+2026-12-12 16:55:19 fold 2: done, valid rmse=0.42082 test_mean=2.421 total 128.8min gpu_mem_peak=7.4GB
+2026-12-12 16:55:22 done: llama fold 2
+2026-12-12 16:55:22 start: llama fold 3
+2026-12-12 16:56:12 device=NVIDIA GeForce RTX 5070 Laptop GPU fold=3 train=59254 valid=14813 test=166693 tokens mean=205 max=256 at_limit=33.0% (tokenize 24s)
+2026-12-12 16:56:22 trainable params: lora 24.3M + head 3073 / base 3237M
+2026-12-12 17:00:32 step 100/3704 loss(mse) 0.3046 rmse 0.5519 elapsed 4.2min eta 150.0min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:04:59 step 200/3704 loss(mse) 0.2833 rmse 0.5323 elapsed 8.6min eta 151.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 17:09:36 step 300/3704 loss(mse) 0.2399 rmse 0.4898 elapsed 13.2min eta 150.1min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:14:01 step 400/3704 loss(mse) 0.2040 rmse 0.4516 elapsed 17.6min eta 145.8min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:18:23 step 500/3704 loss(mse) 0.2234 rmse 0.4726 elapsed 22.0min eta 141.1min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:22:50 step 600/3704 loss(mse) 0.2013 rmse 0.4487 elapsed 26.5min eta 136.9min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:27:18 step 700/3704 loss(mse) 0.2229 rmse 0.4722 elapsed 30.9min eta 132.8min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 17:31:49 step 800/3704 loss(mse) 0.2030 rmse 0.4506 elapsed 35.4min eta 128.7min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 17:36:14 step 900/3704 loss(mse) 0.1959 rmse 0.4426 elapsed 39.9min eta 124.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:40:51 step 1000/3704 loss(mse) 0.2037 rmse 0.4514 elapsed 44.5min eta 120.3min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:45:18 step 1100/3704 loss(mse) 0.1893 rmse 0.4351 elapsed 48.9min eta 115.8min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:49:45 step 1200/3704 loss(mse) 0.2033 rmse 0.4509 elapsed 53.4min eta 111.4min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:54:07 step 1300/3704 loss(mse) 0.2005 rmse 0.4478 elapsed 57.7min eta 106.8min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 17:58:27 step 1400/3704 loss(mse) 0.1959 rmse 0.4426 elapsed 62.1min eta 102.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:02:53 step 1500/3704 loss(mse) 0.1963 rmse 0.4431 elapsed 66.5min eta 97.7min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:07:19 step 1600/3704 loss(mse) 0.1916 rmse 0.4377 elapsed 70.9min eta 93.3min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:11:51 step 1700/3704 loss(mse) 0.1823 rmse 0.4270 elapsed 75.5min eta 89.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 18:16:26 step 1800/3704 loss(mse) 0.1966 rmse 0.4434 elapsed 80.1min eta 84.7min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 18:20:56 step 1900/3704 loss(mse) 0.1829 rmse 0.4277 elapsed 84.6min eta 80.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 18:25:25 step 2000/3704 loss(mse) 0.1972 rmse 0.4441 elapsed 89.1min eta 75.9min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:29:55 step 2100/3704 loss(mse) 0.1962 rmse 0.4430 elapsed 93.6min eta 71.5min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:34:27 step 2200/3704 loss(mse) 0.1891 rmse 0.4349 elapsed 98.1min eta 67.1min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:38:53 step 2300/3704 loss(mse) 0.1806 rmse 0.4250 elapsed 102.5min eta 62.6min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:43:24 step 2400/3704 loss(mse) 0.1850 rmse 0.4301 elapsed 107.0min eta 58.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:47:50 step 2500/3704 loss(mse) 0.1898 rmse 0.4356 elapsed 111.5min eta 53.7min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:52:20 step 2600/3704 loss(mse) 0.1766 rmse 0.4202 elapsed 116.0min eta 49.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 18:56:54 step 2700/3704 loss(mse) 0.1897 rmse 0.4355 elapsed 120.5min eta 44.8min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:01:26 step 2800/3704 loss(mse) 0.1696 rmse 0.4118 elapsed 125.1min eta 40.4min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:05:51 step 2900/3704 loss(mse) 0.1756 rmse 0.4190 elapsed 129.5min eta 35.9min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:10:18 step 3000/3704 loss(mse) 0.1881 rmse 0.4337 elapsed 133.9min eta 31.4min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:14:50 step 3100/3704 loss(mse) 0.1745 rmse 0.4177 elapsed 138.5min eta 27.0min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:19:11 step 3200/3704 loss(mse) 0.1734 rmse 0.4164 elapsed 142.8min eta 22.5min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:23:50 step 3300/3704 loss(mse) 0.1720 rmse 0.4148 elapsed 147.5min eta 18.1min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:28:26 step 3400/3704 loss(mse) 0.1742 rmse 0.4174 elapsed 152.1min eta 13.6min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:33:05 step 3500/3704 loss(mse) 0.1705 rmse 0.4130 elapsed 156.7min eta 9.1min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:37:32 step 3600/3704 loss(mse) 0.1837 rmse 0.4286 elapsed 161.2min eta 4.7min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:41:54 step 3700/3704 loss(mse) 0.1792 rmse 0.4233 elapsed 165.5min eta 0.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:42:06 step 3704/3704 loss(mse) 0.1848 rmse 0.4298 elapsed 165.7min eta 0.0min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 19:42:06 fold 3: train done 165.7min bucket=True pad_eff=0.995
+2026-12-12 19:45:47 predict valid 4008/14813 elapsed 3.7min eta 9.9min
+2026-12-12 19:49:02 predict valid 8008/14813 elapsed 6.9min eta 5.9min
+2026-12-12 19:51:22 predict valid 12008/14813 elapsed 9.2min eta 2.2min
+2026-12-12 19:52:32 fold 3: valid rmse=0.41662 (clip 1-3) pred_mean=2.391 pred_std=0.3193 pearson=0.6035
+2026-12-12 19:56:11 predict test 4008/166693 elapsed 3.7min eta 148.2min
+2026-12-12 19:59:49 predict test 8008/166693 elapsed 7.3min eta 144.6min
+2026-12-12 20:03:28 predict test 12008/166693 elapsed 10.9min eta 140.9min
+2026-12-12 20:07:07 predict test 16008/166693 elapsed 14.6min eta 137.3min
+2026-12-12 20:10:45 predict test 20008/166693 elapsed 18.2min eta 133.7min
+2026-12-12 20:14:24 predict test 24008/166693 elapsed 21.9min eta 130.0min
+2026-12-12 20:18:03 predict test 28008/166693 elapsed 25.5min eta 126.4min
+2026-12-12 20:21:42 predict test 32008/166693 elapsed 29.2min eta 122.7min
+2026-12-12 20:25:21 predict test 36008/166693 elapsed 32.8min eta 119.1min
+2026-12-12 20:28:59 predict test 40008/166693 elapsed 36.5min eta 115.5min
+2026-12-12 20:32:38 predict test 44008/166693 elapsed 40.1min eta 111.8min
+2026-12-12 20:36:17 predict test 48008/166693 elapsed 43.8min eta 108.2min
+2026-12-12 20:39:56 predict test 52008/166693 elapsed 47.4min eta 104.5min
+2026-12-12 20:43:34 predict test 56008/166693 elapsed 51.0min eta 100.9min
+2026-12-12 20:47:11 predict test 60008/166693 elapsed 54.7min eta 97.2min
+2026-12-12 20:50:43 predict test 64008/166693 elapsed 58.2min eta 93.4min
+2026-12-12 20:54:00 predict test 68008/166693 elapsed 61.5min eta 89.2min
+2026-12-12 20:57:14 predict test 72008/166693 elapsed 64.7min eta 85.1min
+2026-12-12 21:00:23 predict test 76008/166693 elapsed 67.9min eta 81.0min
+2026-12-12 21:03:25 predict test 80008/166693 elapsed 70.9min eta 76.8min
+2026-12-12 21:06:24 predict test 84008/166693 elapsed 73.9min eta 72.7min
+2026-12-12 21:09:16 predict test 88008/166693 elapsed 76.7min eta 68.6min
+2026-12-12 21:12:06 predict test 92008/166693 elapsed 79.6min eta 64.6min
+2026-12-12 21:14:53 predict test 96008/166693 elapsed 82.4min eta 60.6min
+2026-12-12 21:17:32 predict test 100008/166693 elapsed 85.0min eta 56.7min
+2026-12-12 21:20:01 predict test 104008/166693 elapsed 87.5min eta 52.7min
+2026-12-12 21:22:28 predict test 108008/166693 elapsed 89.9min eta 48.9min
+2026-12-12 21:24:53 predict test 112008/166693 elapsed 92.4min eta 45.1min
+2026-12-12 21:27:10 predict test 116008/166693 elapsed 94.6min eta 41.4min
+2026-12-12 21:29:26 predict test 120008/166693 elapsed 96.9min eta 37.7min
+2026-12-12 21:31:40 predict test 124008/166693 elapsed 99.1min eta 34.1min
+2026-12-12 21:33:51 predict test 128008/166693 elapsed 101.3min eta 30.6min
+2026-12-12 21:35:55 predict test 132008/166693 elapsed 103.4min eta 27.2min
+2026-12-12 21:37:57 predict test 136008/166693 elapsed 105.4min eta 23.8min
+2026-12-12 21:39:56 predict test 140008/166693 elapsed 107.4min eta 20.5min
+2026-12-12 21:41:47 predict test 144008/166693 elapsed 109.2min eta 17.2min
+2026-12-12 21:43:32 predict test 148008/166693 elapsed 111.0min eta 14.0min
+2026-12-12 21:45:16 predict test 152008/166693 elapsed 112.7min eta 10.9min
+2026-12-12 21:46:55 predict test 156008/166693 elapsed 114.4min eta 7.8min
+2026-12-12 21:48:29 predict test 160008/166693 elapsed 116.0min eta 4.8min
+2026-12-12 21:49:57 predict test 164008/166693 elapsed 117.4min eta 1.9min
+2026-12-12 21:50:49 fold 3: done, valid rmse=0.41662 test_mean=2.418 total 294.4min gpu_mem_peak=7.3GB
+2026-12-12 21:50:51 done: llama fold 3
+2026-12-12 21:50:51 start: llama fold 4
+2026-12-12 21:51:37 device=NVIDIA GeForce RTX 5070 Laptop GPU fold=4 train=59254 valid=14813 test=166693 tokens mean=205 max=256 at_limit=33.0% (tokenize 25s)
+2026-12-12 21:51:46 trainable params: lora 24.3M + head 3073 / base 3237M
+2026-12-12 21:55:56 step 100/3704 loss(mse) 0.2797 rmse 0.5289 elapsed 4.2min eta 150.1min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:00:21 step 200/3704 loss(mse) 0.2674 rmse 0.5171 elapsed 8.6min eta 150.2min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:04:53 step 300/3704 loss(mse) 0.2325 rmse 0.4822 elapsed 13.1min eta 148.8min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 22:09:16 step 400/3704 loss(mse) 0.2192 rmse 0.4682 elapsed 17.5min eta 144.4min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-12 22:13:34 step 500/3704 loss(mse) 0.2105 rmse 0.4588 elapsed 21.8min eta 139.7min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:17:57 step 600/3704 loss(mse) 0.2048 rmse 0.4525 elapsed 26.2min eta 135.4min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:22:22 step 700/3704 loss(mse) 0.1893 rmse 0.4350 elapsed 30.6min eta 131.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:26:49 step 800/3704 loss(mse) 0.2046 rmse 0.4524 elapsed 35.0min eta 127.2min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:31:12 step 900/3704 loss(mse) 0.1939 rmse 0.4404 elapsed 39.4min eta 122.8min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:35:45 step 1000/3704 loss(mse) 0.2001 rmse 0.4473 elapsed 44.0min eta 118.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:40:10 step 1100/3704 loss(mse) 0.1910 rmse 0.4370 elapsed 48.4min eta 114.5min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:44:37 step 1200/3704 loss(mse) 0.1973 rmse 0.4442 elapsed 52.8min eta 110.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:48:59 step 1300/3704 loss(mse) 0.1809 rmse 0.4253 elapsed 57.2min eta 105.8min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:53:19 step 1400/3704 loss(mse) 0.1934 rmse 0.4397 elapsed 61.5min eta 101.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 22:57:43 step 1500/3704 loss(mse) 0.1991 rmse 0.4462 elapsed 65.9min eta 96.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:02:09 step 1600/3704 loss(mse) 0.2064 rmse 0.4543 elapsed 70.4min eta 92.5min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:06:40 step 1700/3704 loss(mse) 0.1880 rmse 0.4336 elapsed 74.9min eta 88.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:11:14 step 1800/3704 loss(mse) 0.1871 rmse 0.4325 elapsed 79.5min eta 84.1min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:15:43 step 1900/3704 loss(mse) 0.1785 rmse 0.4225 elapsed 83.9min eta 79.7min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:20:12 step 2000/3704 loss(mse) 0.1804 rmse 0.4248 elapsed 88.4min eta 75.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:24:41 step 2100/3704 loss(mse) 0.1867 rmse 0.4321 elapsed 92.9min eta 71.0min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:29:13 step 2200/3704 loss(mse) 0.1829 rmse 0.4277 elapsed 97.4min eta 66.6min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:33:37 step 2300/3704 loss(mse) 0.1802 rmse 0.4245 elapsed 101.8min eta 62.2min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:38:08 step 2400/3704 loss(mse) 0.1698 rmse 0.4120 elapsed 106.4min eta 57.8min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:42:34 step 2500/3704 loss(mse) 0.1944 rmse 0.4409 elapsed 110.8min eta 53.4min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:47:02 step 2600/3704 loss(mse) 0.1880 rmse 0.4335 elapsed 115.3min eta 48.9min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:51:35 step 2700/3704 loss(mse) 0.1805 rmse 0.4248 elapsed 119.8min eta 44.5min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-12 23:56:06 step 2800/3704 loss(mse) 0.1700 rmse 0.4123 elapsed 124.3min eta 40.1min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-13 00:00:31 step 2900/3704 loss(mse) 0.1845 rmse 0.4295 elapsed 128.7min eta 35.7min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-13 00:04:58 step 3000/3704 loss(mse) 0.1834 rmse 0.4282 elapsed 133.2min eta 31.3min gpu_mem_peak=7.3GB pad_eff=0.994
+2026-12-13 00:09:27 step 3100/3704 loss(mse) 0.1761 rmse 0.4196 elapsed 137.7min eta 26.8min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-13 00:13:49 step 3200/3704 loss(mse) 0.1987 rmse 0.4458 elapsed 142.0min eta 22.4min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-13 00:18:27 step 3300/3704 loss(mse) 0.1841 rmse 0.4291 elapsed 146.7min eta 18.0min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-13 00:23:04 step 3400/3704 loss(mse) 0.1792 rmse 0.4233 elapsed 151.3min eta 13.5min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-13 00:27:42 step 3500/3704 loss(mse) 0.1779 rmse 0.4218 elapsed 155.9min eta 9.1min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-13 00:32:08 step 3600/3704 loss(mse) 0.1714 rmse 0.4141 elapsed 160.4min eta 4.6min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-13 00:36:30 step 3700/3704 loss(mse) 0.1775 rmse 0.4213 elapsed 164.7min eta 0.2min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-13 00:36:42 step 3704/3704 loss(mse) 0.1765 rmse 0.4202 elapsed 164.9min eta 0.0min gpu_mem_peak=7.3GB pad_eff=0.995
+2026-12-13 00:36:42 fold 4: train done 164.9min bucket=True pad_eff=0.995
+2026-12-13 00:40:23 predict valid 4008/14813 elapsed 3.7min eta 9.8min
+2026-12-13 00:43:39 predict valid 8008/14813 elapsed 6.9min eta 5.9min
+2026-12-13 00:46:01 predict valid 12008/14813 elapsed 9.3min eta 2.2min
+2026-12-13 00:47:11 fold 4: valid rmse=0.42397 (clip 1-3) pred_mean=2.384 pred_std=0.3242 pearson=0.6213
+2026-12-13 00:50:50 predict test 4008/166693 elapsed 3.6min eta 148.0min
+2026-12-13 00:54:29 predict test 8008/166693 elapsed 7.3min eta 144.5min
+2026-12-13 00:58:07 predict test 12008/166693 elapsed 10.9min eta 140.9min
+2026-12-13 01:01:46 predict test 16008/166693 elapsed 14.6min eta 137.3min
+2026-12-13 01:05:24 predict test 20008/166693 elapsed 18.2min eta 133.6min
+2026-12-13 01:09:03 predict test 24008/166693 elapsed 21.9min eta 130.0min
+2026-12-13 01:12:42 predict test 28008/166693 elapsed 25.5min eta 126.3min
+2026-12-13 01:16:20 predict test 32008/166693 elapsed 29.2min eta 122.7min
+2026-12-13 01:19:59 predict test 36008/166693 elapsed 32.8min eta 119.0min
+2026-12-13 01:23:38 predict test 40008/166693 elapsed 36.4min eta 115.4min
+2026-12-13 01:27:16 predict test 44008/166693 elapsed 40.1min eta 111.7min
+2026-12-13 01:30:55 predict test 48008/166693 elapsed 43.7min eta 108.1min
+2026-12-13 01:34:33 predict test 52008/166693 elapsed 47.4min eta 104.5min
+2026-12-13 01:38:12 predict test 56008/166693 elapsed 51.0min eta 100.8min
+2026-12-13 01:41:48 predict test 60008/166693 elapsed 54.6min eta 97.1min
+2026-12-13 01:45:21 predict test 64008/166693 elapsed 58.2min eta 93.3min
+2026-12-13 01:48:38 predict test 68008/166693 elapsed 61.4min eta 89.2min
+2026-12-13 01:51:51 predict test 72008/166693 elapsed 64.7min eta 85.0min
+2026-12-13 01:55:00 predict test 76008/166693 elapsed 67.8min eta 80.9min
+2026-12-13 01:58:02 predict test 80008/166693 elapsed 70.9min eta 76.8min
+2026-12-13 02:01:01 predict test 84008/166693 elapsed 73.8min eta 72.7min
+2026-12-13 02:03:54 predict test 88008/166693 elapsed 76.7min eta 68.6min
+2026-12-13 02:06:43 predict test 92008/166693 elapsed 79.5min eta 64.6min
+2026-12-13 02:09:30 predict test 96008/166693 elapsed 82.3min eta 60.6min
+2026-12-13 02:12:09 predict test 100008/166693 elapsed 85.0min eta 56.7min
+2026-12-13 02:14:38 predict test 104008/166693 elapsed 87.4min eta 52.7min
+2026-12-13 02:17:05 predict test 108008/166693 elapsed 89.9min eta 48.8min
+2026-12-13 02:19:30 predict test 112008/166693 elapsed 92.3min eta 45.1min
+2026-12-13 02:21:47 predict test 116008/166693 elapsed 94.6min eta 41.3min
+2026-12-13 02:24:03 predict test 120008/166693 elapsed 96.9min eta 37.7min
+2026-12-13 02:26:17 predict test 124008/166693 elapsed 99.1min eta 34.1min
+2026-12-13 02:28:27 predict test 128008/166693 elapsed 101.3min eta 30.6min
+2026-12-13 02:30:31 predict test 132008/166693 elapsed 103.3min eta 27.2min
+2026-12-13 02:32:33 predict test 136008/166693 elapsed 105.4min eta 23.8min
+2026-12-13 02:34:31 predict test 140008/166693 elapsed 107.3min eta 20.5min
+2026-12-13 02:36:22 predict test 144008/166693 elapsed 109.2min eta 17.2min
+2026-12-13 02:38:07 predict test 148008/166693 elapsed 110.9min eta 14.0min
+2026-12-13 02:39:51 predict test 152008/166693 elapsed 112.7min eta 10.9min
+2026-12-13 02:41:30 predict test 156008/166693 elapsed 114.3min eta 7.8min
+2026-12-13 02:43:04 predict test 160008/166693 elapsed 115.9min eta 4.8min
+2026-12-13 02:44:32 predict test 164008/166693 elapsed 117.4min eta 1.9min
+2026-12-13 02:45:24 fold 4: done, valid rmse=0.42397 test_mean=2.421 total 293.6min gpu_mem_peak=7.3GB
+2026-12-13 02:45:26 done: llama fold 4
+2026-12-13 02:45:26 start: exp049 features
+2026-12-13 02:45:33 2026-12-13 02:45:33 llm_llama32 (llm_llama32_3b): standalone OOF rmse 0.42048, fold0 0.42043, fold1 0.42052, fold2 0.42082, fold3 0.41662, fold4 0.42397
+2026-12-13 02:45:34 2026-12-13 02:45:34 corr(llm_llama32, ft_ce_large_title_desc) = 0.8808
+2026-12-13 02:45:34 2026-12-13 02:45:34 corr(llm_llama32, ft_ce_deberta_title_desc) = 0.8832
+2026-12-13 02:45:34 2026-12-13 02:45:34 corr(llm_llama32, ft_ce_modernbert_title_desc) = 0.8725
+2026-12-13 02:45:34 2026-12-13 02:45:34 corr(llm_llama32, llm_qwen3) = 0.9383
+2026-12-13 02:46:08 2026-12-13 02:46:08 saved: C:\kaggle_homedepo\data\features\exp049 (n_dense 119)
+2026-12-13 02:46:08 done: exp049 features
+2026-12-13 02:46:08 start: exp049 lgb single
+2026-12-13 02:48:28 2026-12-13 02:48:28 all: group=all, n_cols=203753, cv=0.41039, cv_weighted=0.41138, rmse_100k-150k=0.40410, rmse_150k-180k=0.41249, rmse_180k-195k=0.43224, rmse_195k-206k=0.42958
+2026-12-13 02:48:52 2026-12-13 02:48:52 num: group=num, n_cols=119, cv=0.40833, cv_weighted=0.40936, rmse_100k-150k=0.40179, rmse_150k-180k=0.41033, rmse_180k-195k=0.43114, rmse_195k-206k=0.42861
+2026-12-13 02:48:52 2026-12-13 02:48:52 summary:
+2026-12-13 02:48:52 group  n_cols      cv  cv_weighted  rmse_100k-150k  rmse_150k-180k  rmse_180k-195k  rmse_195k-206k
+2026-12-13 02:48:52 done: exp049 lgb single
+2026-12-13 02:48:52 start: exp049 tree members
+2026-12-13 02:49:16 2026-12-13 02:49:16 lgb_num_emb: fold 0 rmse=0.41024 (12s)
+2026-12-13 02:49:26 2026-12-13 02:49:26 lgb_num_emb: fold 1 rmse=0.41013 (22s)
+2026-12-13 02:49:36 2026-12-13 02:49:36 lgb_num_emb: fold 2 rmse=0.41151 (33s)
+2026-12-13 02:49:48 2026-12-13 02:49:48 lgb_num_emb: fold 3 rmse=0.40811 (44s)
+2026-12-13 02:49:58 2026-12-13 02:49:58 lgb_num_emb: fold 4 rmse=0.41309 (54s)
+2026-12-13 02:49:58 2026-12-13 02:49:58 lgb_num_emb: CV rmse=0.41062 (0.9min)
+2026-12-13 02:50:18 2026-12-13 02:50:18 lgb_class: fold 0 rmse=0.41152 (20s)
+2026-12-13 02:50:39 2026-12-13 02:50:39 lgb_class: fold 1 rmse=0.41175 (41s)
+2026-12-13 02:51:02 2026-12-13 02:51:02 lgb_class: fold 2 rmse=0.41294 (64s)
+2026-12-13 02:51:25 2026-12-13 02:51:25 lgb_class: fold 3 rmse=0.40882 (87s)
+2026-12-13 02:51:47 2026-12-13 02:51:47 lgb_class: fold 4 rmse=0.41540 (109s)
+2026-12-13 02:51:47 2026-12-13 02:51:47 lgb_class: CV rmse=0.41209 (1.8min)
+2026-12-13 02:51:59 2026-12-13 02:51:59 cat_d6: fold 0 rmse=0.41037 (12s)
+2026-12-13 02:52:07 2026-12-13 02:52:07 cat_d6: fold 1 rmse=0.41068 (20s)
+2026-12-13 02:52:16 2026-12-13 02:52:16 cat_d6: fold 2 rmse=0.41228 (30s)
+2026-12-13 02:52:26 2026-12-13 02:52:26 cat_d6: fold 3 rmse=0.40834 (39s)
+2026-12-13 02:52:34 2026-12-13 02:52:34 cat_d6: fold 4 rmse=0.41328 (47s)
+2026-12-13 02:52:34 2026-12-13 02:52:34 cat_d6: CV rmse=0.41100 (0.8min)
+2026-12-13 02:52:53 2026-12-13 02:52:53 cat_d8: fold 0 rmse=0.41073 (19s)
+2026-12-13 02:53:08 2026-12-13 02:53:08 cat_d8: fold 1 rmse=0.41057 (34s)
+2026-12-13 02:53:37 2026-12-13 02:53:37 cat_d8: fold 2 rmse=0.41286 (63s)
+2026-12-13 02:53:59 2026-12-13 02:53:59 cat_d8: fold 3 rmse=0.40865 (85s)
+2026-12-13 02:54:12 2026-12-13 02:54:12 cat_d8: fold 4 rmse=0.41358 (98s)
+2026-12-13 02:54:12 2026-12-13 02:54:12 cat_d8: CV rmse=0.41128 (1.6min)
+2026-12-13 02:54:41 2026-12-13 02:54:41 lgb_base: fold 0 rmse=0.40973 (27s)
+2026-12-13 02:55:10 2026-12-13 02:55:10 lgb_base: fold 1 rmse=0.41037 (57s)
+2026-12-13 02:55:36 2026-12-13 02:55:36 lgb_base: fold 2 rmse=0.41147 (83s)
+2026-12-13 02:56:07 2026-12-13 02:56:07 lgb_base: fold 3 rmse=0.40825 (113s)
+2026-12-13 02:56:32 2026-12-13 02:56:32 lgb_base: fold 4 rmse=0.41307 (139s)
+2026-12-13 02:56:32 2026-12-13 02:56:32 lgb_base: CV rmse=0.41058 (2.3min)
+2026-12-13 02:56:58 2026-12-13 02:56:58 lgb_seed7_ff025: fold 0 rmse=0.40989 (25s)
+2026-12-13 02:57:21 2026-12-13 02:57:21 lgb_seed7_ff025: fold 1 rmse=0.41046 (48s)
+2026-12-13 02:57:47 2026-12-13 02:57:47 lgb_seed7_ff025: fold 2 rmse=0.41159 (74s)
+2026-12-13 02:58:12 2026-12-13 02:58:12 lgb_seed7_ff025: fold 3 rmse=0.40791 (99s)
+2026-12-13 02:58:36 2026-12-13 02:58:36 lgb_seed7_ff025: fold 4 rmse=0.41312 (123s)
+2026-12-13 02:58:36 2026-12-13 02:58:36 lgb_seed7_ff025: CV rmse=0.41060 (2.0min)
+2026-12-13 02:59:11 2026-12-13 02:59:11 lgb_leaves63: fold 0 rmse=0.41089 (35s)
+2026-12-13 02:59:48 2026-12-13 02:59:48 lgb_leaves63: fold 1 rmse=0.41069 (72s)
+2026-12-13 03:00:26 2026-12-13 03:00:26 lgb_leaves63: fold 2 rmse=0.41194 (110s)
+2026-12-13 03:01:03 2026-12-13 03:01:03 lgb_leaves63: fold 3 rmse=0.40850 (147s)
+2026-12-13 03:01:35 2026-12-13 03:01:35 lgb_leaves63: fold 4 rmse=0.41382 (179s)
+2026-12-13 03:01:35 2026-12-13 03:01:35 lgb_leaves63: CV rmse=0.41117 (3.0min)
+2026-12-13 03:02:02 2026-12-13 03:02:02 lgb_huber: fold 0 rmse=0.41034 (27s)
+2026-12-13 03:02:28 2026-12-13 03:02:28 lgb_huber: fold 1 rmse=0.41101 (53s)
+2026-12-13 03:02:55 2026-12-13 03:02:55 lgb_huber: fold 2 rmse=0.41234 (80s)
+2026-12-13 03:03:23 2026-12-13 03:03:23 lgb_huber: fold 3 rmse=0.40804 (108s)
+2026-12-13 03:03:51 2026-12-13 03:03:51 lgb_huber: fold 4 rmse=0.41380 (136s)
+2026-12-13 03:03:51 2026-12-13 03:03:51 lgb_huber: CV rmse=0.41111 (2.3min)
+2026-12-13 03:04:13 2026-12-13 03:04:13 lgb_l1: fold 0 rmse=0.41718 (22s)
+2026-12-13 03:04:35 2026-12-13 03:04:35 lgb_l1: fold 1 rmse=0.41756 (44s)
+2026-12-13 03:04:58 2026-12-13 03:04:58 lgb_l1: fold 2 rmse=0.41716 (67s)
+2026-12-13 03:05:21 2026-12-13 03:05:21 lgb_l1: fold 3 rmse=0.41087 (90s)
+2026-12-13 03:05:43 2026-12-13 03:05:43 lgb_l1: fold 4 rmse=0.42202 (112s)
+2026-12-13 03:05:43 2026-12-13 03:05:43 lgb_l1: CV rmse=0.41697 (1.9min)
+2026-12-13 03:06:30 C:\Users\hayat\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\xgboost\core.py:751: UserWarning: [03:06:30] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\common\error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+2026-12-13 03:06:32 2026-12-13 03:06:32 xgb_d6: fold 0 rmse=0.41080 (49s)
+2026-12-13 03:07:12 2026-12-13 03:07:12 xgb_d6: fold 1 rmse=0.41032 (89s)
+2026-12-13 03:08:11 2026-12-13 03:08:11 xgb_d6: fold 2 rmse=0.41211 (148s)
+2026-12-13 03:08:52 2026-12-13 03:08:52 xgb_d6: fold 3 rmse=0.40823 (189s)
+2026-12-13 03:09:32 2026-12-13 03:09:32 xgb_d6: fold 4 rmse=0.41357 (229s)
+2026-12-13 03:09:32 2026-12-13 03:09:32 xgb_d6: CV rmse=0.41101 (3.8min)
+2026-12-13 03:10:03 2026-12-13 03:10:03 xgb_d4: fold 0 rmse=0.40969 (30s)
+2026-12-13 03:10:26 2026-12-13 03:10:26 xgb_d4: fold 1 rmse=0.41009 (53s)
+2026-12-13 03:10:51 2026-12-13 03:10:51 xgb_d4: fold 2 rmse=0.41161 (79s)
+2026-12-13 03:11:18 2026-12-13 03:11:18 xgb_d4: fold 3 rmse=0.40798 (105s)
+2026-12-13 03:11:43 2026-12-13 03:11:43 xgb_d4: fold 4 rmse=0.41327 (131s)
+2026-12-13 03:11:43 2026-12-13 03:11:43 xgb_d4: CV rmse=0.41053 (2.2min)
+2026-12-13 03:11:44 done: exp049 tree members
+2026-12-13 03:11:44 start: exp049 stack
+2026-12-13 03:11:47 2026-12-13 03:11:47 single CV rmse / corr with lgb_base:
+2026-12-13 03:11:47                     rmse  corr_lgb_base
+2026-12-13 03:11:52 2026-12-13 03:11:52 linear_trees: nested CV 0.41043, weights:
+2026-12-13 03:11:54 2026-12-13 03:11:54 lgb_trees: nested CV 0.41090, best_iteration 520, gain share:
+2026-12-13 03:11:57 2026-12-13 03:11:57 lgb_nouid_trees: nested CV 0.41096, best_iteration 484, gain share:
+2026-12-13 03:11:58 2026-12-13 03:11:58 linear_all: nested CV 0.41043, weights:
+2026-12-13 03:12:00 2026-12-13 03:12:00 lgb_all: nested CV 0.41096, best_iteration 481, gain share:
+2026-12-13 03:12:03 2026-12-13 03:12:03 lgb_nouid_all: nested CV 0.41093, best_iteration 464, gain share:
+2026-12-13 03:12:04 2026-12-13 03:12:04 summary:
+2026-12-13 03:12:04            method  n_members  nested_cv  test_mean  rmse_vs_exp033_test
+2026-12-13 03:12:04 done: exp049 stack
+2026-12-13 03:12:04 pipeline done

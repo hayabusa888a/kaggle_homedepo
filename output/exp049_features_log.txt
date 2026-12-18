@@ -1,0 +1,6 @@
+2026-12-13 02:45:33 llm_llama32 (llm_llama32_3b): standalone OOF rmse 0.42048, fold0 0.42043, fold1 0.42052, fold2 0.42082, fold3 0.41662, fold4 0.42397
+2026-12-13 02:45:34 corr(llm_llama32, ft_ce_large_title_desc) = 0.8808
+2026-12-13 02:45:34 corr(llm_llama32, ft_ce_deberta_title_desc) = 0.8832
+2026-12-13 02:45:34 corr(llm_llama32, ft_ce_modernbert_title_desc) = 0.8725
+2026-12-13 02:45:34 corr(llm_llama32, llm_qwen3) = 0.9383
+2026-12-13 02:46:08 saved: C:\kaggle_homedepo\data\features\exp049 (n_dense 119)

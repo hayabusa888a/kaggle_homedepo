@@ -1,0 +1,221 @@
+2026-12-13 00:31:42 start fold 0
+device=NVIDIA A40 fold=0 train=59253 valid=14814 test=166693 tokens mean=205 max=256 at_limit=33.7% (tokenize 20s)
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<02:12,  3.48it/s]Loading weights:  19%|█▉        | 88/464 [00:00<00:01, 281.86it/s]Loading weights:  29%|██▉       | 135/464 [00:00<00:01, 269.66it/s]Loading weights:  37%|███▋      | 172/464 [00:00<00:01, 259.44it/s]Loading weights:  44%|████▍     | 204/464 [00:00<00:01, 258.88it/s]Loading weights:  50%|█████     | 234/464 [00:00<00:00, 253.36it/s]Loading weights:  56%|█████▋    | 262/464 [00:01<00:00, 259.65it/s]Loading weights:  64%|██████▍   | 297/464 [00:01<00:00, 280.82it/s]Loading weights:  70%|███████   | 327/464 [00:01<00:00, 271.68it/s]Loading weights:  77%|███████▋  | 356/464 [00:01<00:00, 267.83it/s]Loading weights:  83%|████████▎ | 384/464 [00:01<00:00, 266.71it/s]Loading weights:  90%|████████▉ | 417/464 [00:01<00:00, 276.86it/s]Loading weights:  96%|█████████▌| 446/464 [00:01<00:00, 276.46it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 261.49it/s]
+lora targets: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+trainable params: lora 54.0M + head 3585 / base 9296M
+fold 0: loaded trained weights from data/processed/llm_gemma2_9b/lora_fold0
+fold 0: train done 0.0min bucket=True pad_eff=0.000
+fold 0: valid rmse=0.41416 (clip 1-3) pred_mean=2.390 pred_std=0.3301 pearson=0.6405
+predict test 16032/166693 elapsed 77.2min eta 725.5min
+predict test 32032/166693 elapsed 154.3min eta 648.5min
+predict test 48032/166693 elapsed 231.3min eta 571.4min
+predict test 64032/166693 elapsed 307.5min eta 493.0min
+predict test 80032/166693 elapsed 377.1min eta 408.3min
+predict test 96032/166693 elapsed 439.8min eta 323.6min
+predict test 112032/166693 elapsed 496.6min eta 242.3min
+predict test 128032/166693 elapsed 548.1min eta 165.5min
+predict test 144032/166693 elapsed 594.5min eta 93.5min
+predict test 160032/166693 elapsed 634.8min eta 26.4min
+fold 0: done, valid rmse=0.41416 test_mean=2.423 total 706.0min gpu_mem_peak=18.3GB
+2026-12-13 12:18:24 start fold 1
+device=NVIDIA A40 fold=1 train=59253 valid=14814 test=166693 tokens mean=205 max=256 at_limit=33.7% (tokenize 20s)
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<01:54,  4.03it/s]Loading weights:  17%|█▋        | 77/464 [00:00<00:01, 274.51it/s]Loading weights:  26%|██▌       | 120/464 [00:00<00:01, 308.12it/s]Loading weights:  34%|███▍      | 160/464 [00:00<00:01, 289.15it/s]Loading weights:  43%|████▎     | 201/464 [00:00<00:00, 314.41it/s]Loading weights:  51%|█████     | 237/464 [00:00<00:00, 318.67it/s]Loading weights:  59%|█████▉    | 276/464 [00:00<00:00, 336.43it/s]Loading weights:  67%|██████▋   | 312/464 [00:01<00:00, 322.20it/s]Loading weights:  75%|███████▍  | 346/464 [00:01<00:00, 322.80it/s]Loading weights:  83%|████████▎ | 387/464 [00:01<00:00, 342.22it/s]Loading weights:  91%|█████████ | 423/464 [00:01<00:00, 327.88it/s]Loading weights:  98%|█████████▊| 457/464 [00:01<00:00, 320.75it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 306.81it/s]
+lora targets: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+trainable params: lora 54.0M + head 3585 / base 9296M
+step 100/3704 loss(mse) 0.2959 rmse 0.5440 elapsed 25.1min eta 905.9min gpu_mem_peak=19.5GB pad_eff=0.994
+step 200/3704 loss(mse) 0.2649 rmse 0.5147 elapsed 50.9min eta 891.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 300/3704 loss(mse) 0.2233 rmse 0.4726 elapsed 77.1min eta 875.2min gpu_mem_peak=19.5GB pad_eff=0.995
+step 400/3704 loss(mse) 0.2075 rmse 0.4556 elapsed 102.7min eta 848.0min gpu_mem_peak=19.5GB pad_eff=0.995
+step 500/3704 loss(mse) 0.2023 rmse 0.4498 elapsed 127.9min eta 819.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 600/3704 loss(mse) 0.2337 rmse 0.4834 elapsed 153.6min eta 794.4min gpu_mem_peak=19.5GB pad_eff=0.994
+step 700/3704 loss(mse) 0.1926 rmse 0.4388 elapsed 179.0min eta 768.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 800/3704 loss(mse) 0.1904 rmse 0.4364 elapsed 204.9min eta 743.9min gpu_mem_peak=19.5GB pad_eff=0.994
+step 900/3704 loss(mse) 0.1900 rmse 0.4359 elapsed 230.5min eta 718.2min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1000/3704 loss(mse) 0.1867 rmse 0.4321 elapsed 256.7min eta 694.2min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1100/3704 loss(mse) 0.2026 rmse 0.4501 elapsed 282.5min eta 668.7min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1200/3704 loss(mse) 0.2068 rmse 0.4547 elapsed 308.2min eta 643.1min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1300/3704 loss(mse) 0.1824 rmse 0.4271 elapsed 333.4min eta 616.6min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1400/3704 loss(mse) 0.1837 rmse 0.4285 elapsed 358.6min eta 590.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1500/3704 loss(mse) 0.1772 rmse 0.4210 elapsed 384.3min eta 564.6min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1600/3704 loss(mse) 0.1954 rmse 0.4420 elapsed 409.8min eta 538.9min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1700/3704 loss(mse) 0.1784 rmse 0.4224 elapsed 436.0min eta 514.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1800/3704 loss(mse) 0.1967 rmse 0.4435 elapsed 462.1min eta 488.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1900/3704 loss(mse) 0.1700 rmse 0.4124 elapsed 487.9min eta 463.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2000/3704 loss(mse) 0.1785 rmse 0.4225 elapsed 513.6min eta 437.6min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2100/3704 loss(mse) 0.1814 rmse 0.4259 elapsed 539.5min eta 412.1min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2200/3704 loss(mse) 0.1684 rmse 0.4103 elapsed 565.4min eta 386.5min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2300/3704 loss(mse) 0.1851 rmse 0.4303 elapsed 591.0min eta 360.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2400/3704 loss(mse) 0.1707 rmse 0.4132 elapsed 616.9min eta 335.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2500/3704 loss(mse) 0.1734 rmse 0.4165 elapsed 642.6min eta 309.5min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2600/3704 loss(mse) 0.1764 rmse 0.4200 elapsed 668.3min eta 283.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2700/3704 loss(mse) 0.1715 rmse 0.4141 elapsed 694.2min eta 258.1min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2800/3704 loss(mse) 0.1778 rmse 0.4217 elapsed 720.2min eta 232.5min gpu_mem_peak=19.5GB pad_eff=0.995
+step 2900/3704 loss(mse) 0.1748 rmse 0.4180 elapsed 745.8min eta 206.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 3000/3704 loss(mse) 0.1796 rmse 0.4238 elapsed 771.4min eta 181.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 3100/3704 loss(mse) 0.1684 rmse 0.4103 elapsed 797.2min eta 155.3min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3200/3704 loss(mse) 0.1685 rmse 0.4105 elapsed 822.5min eta 129.6min gpu_mem_peak=19.5GB pad_eff=0.994
+step 3300/3704 loss(mse) 0.1617 rmse 0.4021 elapsed 848.7min eta 103.9min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3400/3704 loss(mse) 0.1672 rmse 0.4090 elapsed 874.9min eta 78.2min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3500/3704 loss(mse) 0.1636 rmse 0.4045 elapsed 901.3min eta 52.5min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3600/3704 loss(mse) 0.1745 rmse 0.4177 elapsed 927.0min eta 26.8min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3700/3704 loss(mse) 0.1666 rmse 0.4082 elapsed 952.4min eta 1.0min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3704/3704 loss(mse) 0.1795 rmse 0.4237 elapsed 953.5min eta 0.0min gpu_mem_peak=19.5GB pad_eff=0.995
+fold 1: train done 953.5min bucket=True pad_eff=0.995
+fold 1: valid rmse=0.41322 (clip 1-3) pred_mean=2.393 pred_std=0.3250 pearson=0.6358
+predict test 16032/166693 elapsed 77.2min eta 725.6min
+predict test 32032/166693 elapsed 154.3min eta 648.5min
+predict test 48032/166693 elapsed 231.3min eta 571.5min
+predict test 64032/166693 elapsed 307.5min eta 493.0min
+predict test 80032/166693 elapsed 377.1min eta 408.3min
+predict test 96032/166693 elapsed 439.9min eta 323.7min
+predict test 112032/166693 elapsed 496.6min eta 242.3min
+predict test 128032/166693 elapsed 548.1min eta 165.5min
+predict test 144032/166693 elapsed 594.5min eta 93.5min
+predict test 160032/166693 elapsed 634.8min eta 26.4min
+fold 1: done, valid rmse=0.41322 test_mean=2.430 total 1660.7min gpu_mem_peak=19.5GB
+2026-12-14 15:59:45 start fold 2
+device=NVIDIA A40 fold=2 train=59254 valid=14813 test=166693 tokens mean=205 max=256 at_limit=33.7% (tokenize 20s)
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<01:48,  4.26it/s]Loading weights:  17%|█▋        | 79/464 [00:00<00:01, 292.39it/s]Loading weights:  27%|██▋       | 124/464 [00:00<00:01, 298.27it/s]Loading weights:  35%|███▍      | 162/464 [00:00<00:00, 304.15it/s]Loading weights:  43%|████▎     | 198/464 [00:00<00:00, 315.39it/s]Loading weights:  50%|█████     | 233/464 [00:00<00:00, 308.92it/s]Loading weights:  58%|█████▊    | 267/464 [00:00<00:00, 298.23it/s]Loading weights:  65%|██████▍   | 300/464 [00:01<00:00, 303.66it/s]Loading weights:  72%|███████▏  | 334/464 [00:01<00:00, 312.10it/s]Loading weights:  79%|███████▉  | 367/464 [00:01<00:00, 305.50it/s]Loading weights:  86%|████████▌ | 399/464 [00:01<00:00, 306.41it/s]Loading weights:  93%|█████████▎| 431/464 [00:01<00:00, 308.13it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 295.27it/s]
+lora targets: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+trainable params: lora 54.0M + head 3585 / base 9296M
+step 100/3704 loss(mse) 0.2778 rmse 0.5271 elapsed 25.1min eta 903.5min gpu_mem_peak=19.5GB pad_eff=0.994
+step 200/3704 loss(mse) 0.2852 rmse 0.5341 elapsed 50.9min eta 891.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 300/3704 loss(mse) 0.2573 rmse 0.5073 elapsed 77.2min eta 875.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 400/3704 loss(mse) 0.2180 rmse 0.4669 elapsed 102.7min eta 848.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 500/3704 loss(mse) 0.2036 rmse 0.4512 elapsed 127.9min eta 819.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 600/3704 loss(mse) 0.1983 rmse 0.4453 elapsed 153.5min eta 794.3min gpu_mem_peak=19.5GB pad_eff=0.994
+step 700/3704 loss(mse) 0.2108 rmse 0.4592 elapsed 179.0min eta 768.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 800/3704 loss(mse) 0.1946 rmse 0.4411 elapsed 204.9min eta 743.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 900/3704 loss(mse) 0.1899 rmse 0.4357 elapsed 230.5min eta 718.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1000/3704 loss(mse) 0.1950 rmse 0.4415 elapsed 256.7min eta 694.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1100/3704 loss(mse) 0.2045 rmse 0.4523 elapsed 282.5min eta 668.9min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1200/3704 loss(mse) 0.1934 rmse 0.4398 elapsed 308.2min eta 643.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1300/3704 loss(mse) 0.2053 rmse 0.4531 elapsed 333.5min eta 616.7min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1400/3704 loss(mse) 0.1896 rmse 0.4355 elapsed 358.7min eta 590.4min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1500/3704 loss(mse) 0.1815 rmse 0.4261 elapsed 384.4min eta 564.8min gpu_mem_peak=19.5GB pad_eff=0.994
+2026-12-14 22:25:39 checkpoint updated; stopping the run with test prediction
+2026-12-14 22:25:45 start fold 2 (skip test)
+device=NVIDIA A40 fold=2 train=59254 valid=14813 test=166693 tokens mean=205 max=256 at_limit=33.7% (tokenize 20s)
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<02:14,  3.45it/s]Loading weights:  17%|█▋        | 80/464 [00:00<00:01, 252.34it/s]Loading weights:  26%|██▋       | 122/464 [00:00<00:01, 291.45it/s]Loading weights:  35%|███▍      | 162/464 [00:00<00:01, 288.92it/s]Loading weights:  42%|████▏     | 197/464 [00:00<00:00, 301.71it/s]Loading weights:  50%|█████     | 234/464 [00:00<00:00, 305.05it/s]Loading weights:  58%|█████▊    | 268/464 [00:00<00:00, 307.38it/s]Loading weights:  66%|██████▌   | 307/464 [00:01<00:00, 325.95it/s]Loading weights:  74%|███████▍  | 344/464 [00:01<00:00, 323.09it/s]Loading weights:  81%|████████▏ | 378/464 [00:01<00:00, 326.88it/s]Loading weights:  90%|█████████ | 418/464 [00:01<00:00, 344.77it/s]Loading weights:  98%|█████████▊| 454/464 [00:01<00:00, 308.25it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 294.78it/s]
+lora targets: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+trainable params: lora 54.0M + head 3585 / base 9296M
+fold 2: resumed from step 1500/3704
+step 1600/3704 loss(mse) 0.1800 rmse 0.4242 elapsed 25.6min eta 538.3min gpu_mem_peak=19.7GB pad_eff=0.995
+step 1700/3704 loss(mse) 0.1721 rmse 0.4149 elapsed 51.8min eta 518.9min gpu_mem_peak=19.7GB pad_eff=0.994
+step 1800/3704 loss(mse) 0.1680 rmse 0.4098 elapsed 78.0min eta 494.9min gpu_mem_peak=19.7GB pad_eff=0.994
+step 1900/3704 loss(mse) 0.1761 rmse 0.4197 elapsed 103.8min eta 468.3min gpu_mem_peak=19.7GB pad_eff=0.994
+step 2000/3704 loss(mse) 0.1699 rmse 0.4122 elapsed 129.7min eta 442.0min gpu_mem_peak=19.7GB pad_eff=0.994
+step 2100/3704 loss(mse) 0.1776 rmse 0.4214 elapsed 155.7min eta 416.3min gpu_mem_peak=19.7GB pad_eff=0.995
+step 2200/3704 loss(mse) 0.1780 rmse 0.4219 elapsed 181.6min eta 390.2min gpu_mem_peak=19.7GB pad_eff=0.995
+step 2300/3704 loss(mse) 0.1732 rmse 0.4162 elapsed 207.3min eta 363.7min gpu_mem_peak=19.7GB pad_eff=0.994
+step 2400/3704 loss(mse) 0.1734 rmse 0.4165 elapsed 233.1min eta 337.8min gpu_mem_peak=19.7GB pad_eff=0.995
+step 2500/3704 loss(mse) 0.1788 rmse 0.4228 elapsed 258.9min eta 311.7min gpu_mem_peak=19.7GB pad_eff=0.995
+step 2600/3704 loss(mse) 0.1720 rmse 0.4147 elapsed 284.7min eta 285.7min gpu_mem_peak=19.7GB pad_eff=0.995
+step 2700/3704 loss(mse) 0.1793 rmse 0.4234 elapsed 310.6min eta 259.9min gpu_mem_peak=19.7GB pad_eff=0.995
+step 2800/3704 loss(mse) 0.1686 rmse 0.4106 elapsed 336.5min eta 234.0min gpu_mem_peak=19.7GB pad_eff=0.995
+step 2900/3704 loss(mse) 0.1745 rmse 0.4177 elapsed 362.3min eta 208.0min gpu_mem_peak=19.7GB pad_eff=0.995
+step 3000/3704 loss(mse) 0.1754 rmse 0.4188 elapsed 387.9min eta 182.0min gpu_mem_peak=19.7GB pad_eff=0.995
+step 3100/3704 loss(mse) 0.1622 rmse 0.4027 elapsed 413.7min eta 156.2min gpu_mem_peak=19.7GB pad_eff=0.995
+step 3200/3704 loss(mse) 0.1671 rmse 0.4088 elapsed 439.0min eta 130.1min gpu_mem_peak=19.7GB pad_eff=0.995
+step 3300/3704 loss(mse) 0.1655 rmse 0.4069 elapsed 465.2min eta 104.4min gpu_mem_peak=19.7GB pad_eff=0.995
+step 3400/3704 loss(mse) 0.1698 rmse 0.4121 elapsed 491.4min eta 78.6min gpu_mem_peak=19.7GB pad_eff=0.995
+step 3500/3704 loss(mse) 0.1729 rmse 0.4158 elapsed 517.9min eta 52.8min gpu_mem_peak=19.7GB pad_eff=0.995
+step 3600/3704 loss(mse) 0.1792 rmse 0.4233 elapsed 543.6min eta 26.9min gpu_mem_peak=19.7GB pad_eff=0.995
+step 3700/3704 loss(mse) 0.1690 rmse 0.4111 elapsed 569.2min eta 1.0min gpu_mem_peak=19.7GB pad_eff=0.995
+step 3704/3704 loss(mse) 0.1204 rmse 0.3470 elapsed 570.2min eta 0.0min gpu_mem_peak=19.7GB pad_eff=0.995
+fold 2: train done 570.2min bucket=True pad_eff=0.995
+fold 2: valid rmse=0.41433 (clip 1-3) pred_mean=2.383 pred_std=0.3565 pearson=0.6304
+fold 2: done, valid rmse=0.41433 test_mean=0.000 total 628.6min gpu_mem_peak=19.7GB
+2026-12-15 08:55:01 start fold 3 (skip test)
+device=NVIDIA A40 fold=3 train=59254 valid=14813 test=166693 tokens mean=205 max=256 at_limit=33.7% (tokenize 20s)
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<01:47,  4.32it/s]Loading weights:  15%|█▍        | 69/464 [00:00<00:01, 261.21it/s]Loading weights:  23%|██▎       | 109/464 [00:00<00:01, 282.47it/s]Loading weights:  31%|███▏      | 145/464 [00:00<00:01, 302.23it/s]Loading weights:  39%|███▉      | 181/464 [00:00<00:00, 312.62it/s]Loading weights:  47%|████▋     | 216/464 [00:00<00:00, 319.45it/s]Loading weights:  54%|█████▍    | 251/464 [00:00<00:00, 319.84it/s]Loading weights:  62%|██████▏   | 289/464 [00:00<00:00, 328.63it/s]Loading weights:  70%|██████▉   | 323/464 [00:01<00:00, 328.32it/s]Loading weights:  78%|███████▊  | 363/464 [00:01<00:00, 342.22it/s]Loading weights:  86%|████████▌ | 399/464 [00:01<00:00, 338.99it/s]Loading weights:  94%|█████████▎| 434/464 [00:01<00:00, 332.43it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 310.38it/s]
+lora targets: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+trainable params: lora 54.0M + head 3585 / base 9296M
+step 100/3704 loss(mse) 0.3040 rmse 0.5513 elapsed 25.0min eta 902.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 200/3704 loss(mse) 0.2695 rmse 0.5191 elapsed 50.7min eta 889.1min gpu_mem_peak=19.5GB pad_eff=0.994
+step 300/3704 loss(mse) 0.2570 rmse 0.5070 elapsed 77.0min eta 873.7min gpu_mem_peak=19.5GB pad_eff=0.995
+step 400/3704 loss(mse) 0.1974 rmse 0.4443 elapsed 102.6min eta 847.3min gpu_mem_peak=19.5GB pad_eff=0.995
+step 500/3704 loss(mse) 0.2083 rmse 0.4564 elapsed 127.9min eta 819.7min gpu_mem_peak=19.5GB pad_eff=0.994
+step 600/3704 loss(mse) 0.1893 rmse 0.4351 elapsed 153.5min eta 794.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 700/3704 loss(mse) 0.1954 rmse 0.4420 elapsed 179.0min eta 768.3min gpu_mem_peak=19.5GB pad_eff=0.994
+step 800/3704 loss(mse) 0.1888 rmse 0.4345 elapsed 204.9min eta 743.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 900/3704 loss(mse) 0.1970 rmse 0.4439 elapsed 230.4min eta 718.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1000/3704 loss(mse) 0.2071 rmse 0.4551 elapsed 256.7min eta 694.0min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1100/3704 loss(mse) 0.2054 rmse 0.4532 elapsed 282.5min eta 668.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1200/3704 loss(mse) 0.1900 rmse 0.4359 elapsed 308.3min eta 643.3min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1300/3704 loss(mse) 0.1882 rmse 0.4338 elapsed 333.5min eta 616.8min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1400/3704 loss(mse) 0.1848 rmse 0.4299 elapsed 358.8min eta 590.4min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1500/3704 loss(mse) 0.1919 rmse 0.4380 elapsed 384.4min eta 564.9min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1600/3704 loss(mse) 0.1786 rmse 0.4226 elapsed 410.0min eta 539.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1700/3704 loss(mse) 0.1732 rmse 0.4162 elapsed 436.2min eta 514.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1800/3704 loss(mse) 0.1935 rmse 0.4398 elapsed 462.5min eta 489.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1900/3704 loss(mse) 0.1801 rmse 0.4243 elapsed 488.3min eta 463.7min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2000/3704 loss(mse) 0.1727 rmse 0.4156 elapsed 514.1min eta 438.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2100/3704 loss(mse) 0.1754 rmse 0.4188 elapsed 540.1min eta 412.6min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2200/3704 loss(mse) 0.1861 rmse 0.4315 elapsed 566.0min eta 387.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2300/3704 loss(mse) 0.1741 rmse 0.4173 elapsed 591.7min eta 361.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2400/3704 loss(mse) 0.1754 rmse 0.4188 elapsed 616.9min eta 335.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2500/3704 loss(mse) 0.1758 rmse 0.4193 elapsed 642.6min eta 309.5min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2600/3704 loss(mse) 0.1719 rmse 0.4146 elapsed 668.4min eta 283.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2700/3704 loss(mse) 0.1793 rmse 0.4234 elapsed 694.4min eta 258.2min gpu_mem_peak=19.5GB pad_eff=0.995
+step 2800/3704 loss(mse) 0.1568 rmse 0.3960 elapsed 720.4min eta 232.6min gpu_mem_peak=19.5GB pad_eff=0.995
+step 2900/3704 loss(mse) 0.1651 rmse 0.4063 elapsed 746.1min eta 206.8min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3000/3704 loss(mse) 0.1630 rmse 0.4037 elapsed 771.8min eta 181.1min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3100/3704 loss(mse) 0.1694 rmse 0.4115 elapsed 797.6min eta 155.4min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3200/3704 loss(mse) 0.1736 rmse 0.4167 elapsed 822.9min eta 129.6min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3300/3704 loss(mse) 0.1732 rmse 0.4161 elapsed 849.2min eta 104.0min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3400/3704 loss(mse) 0.1668 rmse 0.4084 elapsed 875.5min eta 78.3min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3500/3704 loss(mse) 0.1752 rmse 0.4185 elapsed 902.0min eta 52.6min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3600/3704 loss(mse) 0.1839 rmse 0.4288 elapsed 927.6min eta 26.8min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3700/3704 loss(mse) 0.1783 rmse 0.4222 elapsed 953.2min eta 1.0min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3704/3704 loss(mse) 0.1815 rmse 0.4260 elapsed 954.2min eta 0.0min gpu_mem_peak=19.5GB pad_eff=0.995
+fold 3: train done 954.2min bucket=True pad_eff=0.995
+fold 3: valid rmse=0.40948 (clip 1-3) pred_mean=2.381 pred_std=0.3336 pearson=0.6223
+fold 3: done, valid rmse=0.40948 test_mean=0.000 total 1012.3min gpu_mem_peak=19.5GB
+2026-12-16 01:47:58 start fold 4 (skip test)
+device=NVIDIA A40 fold=4 train=59254 valid=14813 test=166693 tokens mean=205 max=256 at_limit=33.7% (tokenize 20s)
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<01:46,  4.35it/s]Loading weights:  17%|█▋        | 77/464 [00:00<00:01, 288.82it/s]Loading weights:  26%|██▌       | 120/464 [00:00<00:01, 301.16it/s]Loading weights:  34%|███▍      | 158/464 [00:00<00:01, 304.91it/s]Loading weights:  42%|████▏     | 194/464 [00:00<00:00, 318.60it/s]Loading weights:  50%|████▉     | 230/464 [00:00<00:00, 315.66it/s]Loading weights:  58%|█████▊    | 267/464 [00:00<00:00, 315.69it/s]Loading weights:  65%|██████▍   | 301/464 [00:01<00:00, 319.72it/s]Loading weights:  72%|███████▏  | 335/464 [00:01<00:00, 324.53it/s]Loading weights:  81%|████████  | 375/464 [00:01<00:00, 334.81it/s]Loading weights:  88%|████████▊ | 410/464 [00:01<00:00, 313.95it/s]Loading weights:  95%|█████████▌| 442/464 [00:01<00:00, 310.07it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 300.03it/s]
+lora targets: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+trainable params: lora 54.0M + head 3585 / base 9296M
+step 100/3704 loss(mse) 0.3010 rmse 0.5486 elapsed 25.1min eta 904.6min gpu_mem_peak=19.5GB pad_eff=0.994
+step 200/3704 loss(mse) 0.2916 rmse 0.5400 elapsed 50.8min eta 890.1min gpu_mem_peak=19.5GB pad_eff=0.994
+step 300/3704 loss(mse) 0.2471 rmse 0.4971 elapsed 77.1min eta 874.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 400/3704 loss(mse) 0.2329 rmse 0.4826 elapsed 102.6min eta 847.3min gpu_mem_peak=19.5GB pad_eff=0.995
+step 500/3704 loss(mse) 0.2294 rmse 0.4790 elapsed 127.8min eta 819.0min gpu_mem_peak=19.5GB pad_eff=0.995
+step 600/3704 loss(mse) 0.2079 rmse 0.4559 elapsed 153.3min eta 793.1min gpu_mem_peak=19.5GB pad_eff=0.994
+step 700/3704 loss(mse) 0.1837 rmse 0.4285 elapsed 178.7min eta 767.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 800/3704 loss(mse) 0.1962 rmse 0.4429 elapsed 204.6min eta 742.7min gpu_mem_peak=19.5GB pad_eff=0.994
+step 900/3704 loss(mse) 0.1979 rmse 0.4449 elapsed 230.2min eta 717.1min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1000/3704 loss(mse) 0.1861 rmse 0.4314 elapsed 256.3min eta 693.0min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1100/3704 loss(mse) 0.1951 rmse 0.4416 elapsed 282.1min eta 667.8min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1200/3704 loss(mse) 0.1842 rmse 0.4292 elapsed 307.8min eta 642.3min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1300/3704 loss(mse) 0.1690 rmse 0.4111 elapsed 333.0min eta 615.8min gpu_mem_peak=19.5GB pad_eff=0.995
+step 1400/3704 loss(mse) 0.1856 rmse 0.4308 elapsed 358.3min eta 589.7min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1500/3704 loss(mse) 0.1788 rmse 0.4229 elapsed 384.0min eta 564.2min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1600/3704 loss(mse) 0.1818 rmse 0.4264 elapsed 409.6min eta 538.6min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1700/3704 loss(mse) 0.1819 rmse 0.4265 elapsed 435.8min eta 513.7min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1800/3704 loss(mse) 0.1752 rmse 0.4186 elapsed 462.0min eta 488.6min gpu_mem_peak=19.5GB pad_eff=0.994
+step 1900/3704 loss(mse) 0.1835 rmse 0.4283 elapsed 487.7min eta 463.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2000/3704 loss(mse) 0.1816 rmse 0.4262 elapsed 513.4min eta 437.4min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2100/3704 loss(mse) 0.1759 rmse 0.4194 elapsed 539.4min eta 412.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2200/3704 loss(mse) 0.1752 rmse 0.4185 elapsed 565.2min eta 386.4min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2300/3704 loss(mse) 0.1770 rmse 0.4207 elapsed 590.8min eta 360.7min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2400/3704 loss(mse) 0.1695 rmse 0.4118 elapsed 616.7min eta 335.1min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2500/3704 loss(mse) 0.1749 rmse 0.4182 elapsed 642.4min eta 309.4min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2600/3704 loss(mse) 0.1749 rmse 0.4182 elapsed 668.2min eta 283.7min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2700/3704 loss(mse) 0.1601 rmse 0.4002 elapsed 694.1min eta 258.1min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2800/3704 loss(mse) 0.1685 rmse 0.4105 elapsed 720.0min eta 232.5min gpu_mem_peak=19.5GB pad_eff=0.994
+step 2900/3704 loss(mse) 0.1780 rmse 0.4219 elapsed 745.8min eta 206.8min gpu_mem_peak=19.5GB pad_eff=0.994
+step 3000/3704 loss(mse) 0.1696 rmse 0.4119 elapsed 771.4min eta 181.0min gpu_mem_peak=19.5GB pad_eff=0.994
+step 3100/3704 loss(mse) 0.1773 rmse 0.4211 elapsed 797.1min eta 155.3min gpu_mem_peak=19.5GB pad_eff=0.994
+step 3200/3704 loss(mse) 0.1787 rmse 0.4227 elapsed 822.5min eta 129.5min gpu_mem_peak=19.5GB pad_eff=0.994
+step 3300/3704 loss(mse) 0.1794 rmse 0.4235 elapsed 848.7min eta 103.9min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3400/3704 loss(mse) 0.1652 rmse 0.4064 elapsed 874.9min eta 78.2min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3500/3704 loss(mse) 0.1630 rmse 0.4037 elapsed 901.4min eta 52.5min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3600/3704 loss(mse) 0.1643 rmse 0.4053 elapsed 927.0min eta 26.8min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3700/3704 loss(mse) 0.1653 rmse 0.4066 elapsed 952.4min eta 1.0min gpu_mem_peak=19.5GB pad_eff=0.995
+step 3704/3704 loss(mse) 0.1692 rmse 0.4113 elapsed 953.4min eta 0.0min gpu_mem_peak=19.5GB pad_eff=0.995
+fold 4: train done 953.4min bucket=True pad_eff=0.995
+fold 4: valid rmse=0.41606 (clip 1-3) pred_mean=2.380 pred_std=0.3420 pearson=0.6388
+fold 4: done, valid rmse=0.41606 test_mean=0.000 total 1011.8min gpu_mem_peak=19.5GB
+2026-12-16 18:40:30 all folds done
