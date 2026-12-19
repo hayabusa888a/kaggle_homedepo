@@ -92,6 +92,7 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp050（lgb_trees） | 2026-12-16 | 同じ特徴量の木の 11 メンバー + メタ特徴量を浅い LightGBM で | 0.40968 | 未提出 | `output/exp050/submission_lgb_trees.csv` |
 | exp051 | 2026-12-14 | exp049 の linear_trees に Gemma-2-9B（exp050 の終わった fold 0・1）の予測を線形に混ぜる。重みは fold 0・1 の行で決め、test は fold 0・1 のモデルの平均 | fold 0・1 の行で 0.40966 → **0.40867**（−0.00098） | **0.41046（Public 0.41344）** | `output/exp051/submission_linear_trees_llm_gemma2_9b.csv` |
 | exp052 | 2026-12-16 | Qwen2.5-7B を 4bit（QLoRA）でノート PC に載せ、fold 0・1 だけ学習。exp051 と同じく exp049 の linear_trees に混ぜる | 単独 0.41856（fold 0・1）／混ぜて −0.00013。Gemma-2-9B 入りにさらに足すと −0.00001 | 未提出 | [exp/exp052_qlora.ps1](exp/exp052_qlora.ps1) |
+| exp053 | 2026-12-18 | Mistral-7B-v0.3 を 4bit（QLoRA）でノート PC の fold 0 だけ学習し、exp050 の木の 11 メンバーの平均（Gemma-2-9B 入り）に混ぜて判定 | 単独 0.42069（fold 0）／混ぜて +0.00012（効かない） | — | [exp/exp053_fold0.ps1](exp/exp053_fold0.ps1) |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -3103,3 +3104,26 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 
 - 7B でも、4bit の Qwen2.5 は単独で Gemma-2-2B（0.420）並みにとどまり、木にもほとんど効かなかった。大きさだけでなく系統（Gemma）の差が大きい。4bit にした影響もありうる
 - Gemma-2-9B が入ると、ほかの LLM の上積みはほぼない。次の候補は Gemma 系のさらに大きいモデル（Gemma-2-27B を 8bit でサーバー）
+
+## exp053：Mistral-7B-v0.3 を 4bit で fold 0 だけ学習して判定する
+
+- 目的：まだ使っていない系統（Mistral）の 7B が、Gemma-2-9B 入りの木にさらに効くかを安く確かめる
+- 設定は exp052 と同じ（`--bucket --skip-test --load-4bit --predict-batch-size 8`）。判定は exp042 と同じ方法で、exp050 の木の 11 メンバーの平均に fold 0 で混ぜる（[exp/exp053_fold0.ps1](exp/exp053_fold0.ps1)、`exp042_eval_fold0.py --base=exp050`）
+- Hugging Face の Xet 方式のダウンロードが 0 バイトのまま止まったため、`HF_HUB_DISABLE_XET=1` で従来の HTTP にした（約 6MB/s、14.5GB に約 50 分）
+- メモリのピーク 5.5GB。学習 377.5 分、valid の予測 30 分
+
+| | fold 0 |
+|---|---|
+| Mistral-7B-v0.3（4bit）単独 | 0.42069 |
+| 参考：Qwen2.5-7B（4bit、exp052） | 0.41979 |
+| 参考：Gemma-2-9B（bf16） | 0.41416 |
+| exp050 の木の平均（nested-linear） | 0.40829 |
+| 木の平均 + Mistral | 0.40841（+0.00012、重み 木 1.06 / Mistral −0.00） |
+
+- 木との相関 0.963、Qwen3-1.7B との相関 0.934
+
+### 考察
+
+- Mistral-7B は 4bit で単独 0.42069 と、Qwen2.5-7B（4bit）より弱く、Gemma-2-2B（0.420）並み。Gemma-2-9B 入りの木には全く効かない（重みはほぼ 0）
+- 7B クラスの別系統を 4bit で足す方向は、Qwen2.5・Mistral の 2 本とも効かなかった。fold 1・test には進まない
+
