@@ -93,6 +93,8 @@ Kaggle「Home Depot Product Search Relevance」の実験内容と結果の記録
 | exp051 | 2026-12-14 | exp049 の linear_trees に Gemma-2-9B（exp050 の終わった fold 0・1）の予測を線形に混ぜる。重みは fold 0・1 の行で決め、test は fold 0・1 のモデルの平均 | fold 0・1 の行で 0.40966 → **0.40867**（−0.00098） | **0.41046（Public 0.41344）** | `output/exp051/submission_linear_trees_llm_gemma2_9b.csv` |
 | exp052 | 2026-12-16 | Qwen2.5-7B を 4bit（QLoRA）でノート PC に載せ、fold 0・1 だけ学習。exp051 と同じく exp049 の linear_trees に混ぜる | 単独 0.41856（fold 0・1）／混ぜて −0.00013。Gemma-2-9B 入りにさらに足すと −0.00001 | 未提出 | [exp/exp052_qlora.ps1](exp/exp052_qlora.ps1) |
 | exp053 | 2026-12-18 | Mistral-7B-v0.3 を 4bit（QLoRA）でノート PC の fold 0 だけ学習し、exp050 の木の 11 メンバーの平均（Gemma-2-9B 入り）に混ぜて判定 | 単独 0.42069（fold 0）／混ぜて +0.00012（効かない） | — | [exp/exp053_fold0.ps1](exp/exp053_fold0.ps1) |
+| exp054（linear_trees） | 2026-12-20 | exp050 と同じ特徴量・木で、Gemma-2-9B の test のスコアだけを 5 fold のモデルの平均にした（exp050 は fold 0・1 の平均） | 0.40902（OOF は exp050 と同じ。差は木の乱数） | 未提出 | `output/exp054/submission_linear_trees.csv` |
+| exp054（exp051 方式） | 2026-12-20 | exp049 の linear_trees に Gemma-2-9B を最後に混ぜる。重みは 5 fold の行で決め、test は 5 fold のモデルの平均 | 0.41043 → 0.40937（−0.00106） | 未提出 | `output/exp051/submission_linear_trees_llm_gemma2_9b_t5.csv` |
 | exp034（lgb_all） | 2026-11-02 | スタッキング：30 メンバーの予測 + メタ特徴量を浅い LightGBM で | 0.41441 | 未提出 | `output/exp034/submission_lgb_all.csv` |
 
 ## 共通の前提
@@ -3126,4 +3128,20 @@ exp039 の LLM（1.7B）は 1 fold に約 3 時間かかる（学習 110 分 + t
 
 - Mistral-7B は 4bit で単独 0.42069 と、Qwen2.5-7B（4bit）より弱く、Gemma-2-2B（0.420）並み。Gemma-2-9B 入りの木には全く効かない（重みはほぼ 0）
 - 7B クラスの別系統を 4bit で足す方向は、Qwen2.5・Mistral の 2 本とも効かなかった。fold 1・test には進まない
+
+## exp054：Gemma-2-9B の test のスコアを 5 fold のモデルの平均にする
+
+- 目的：exp050・exp051 では、Gemma-2-9B の test のスコアを fold 0・1 の 2 モデルの平均で代用していた。fold 2〜4 のモデルでも test を予測し、5 モデルの平均にする。CV は変わらず、LB だけが動く
+- サーバーで、保存してあった fold 2〜4 の LoRA を読み、学習はせずに valid と test を予測した（[exp/exp054_gemma9b_test.sh](exp/exp054_gemma9b_test.sh)、exp039 の再開の仕組み）。1 fold あたり約 11.5 時間（210 MHz のまま）
+  - 予測し直した fold 2・3 の OOF は、学習時のものと完全に一致した（差 0）
+  - fold 0〜3 の test 予測どうしの相関は 0.976〜0.979
+- `.sh` を git archive でサーバーに送ると改行が CRLF になって起動しなかった。サーバーで `sed -i 's/\r$//'` して起動した
+- ノート PC で exp050 と同じパイプラインを回した（[exp/exp054_pipeline.ps1](exp/exp054_pipeline.ps1)、約 30 分）。Gemma の出力は `data/processed/llm_gemma2_9b_t5/`（元の `llm_gemma2_9b` は残した）
+
+| | CV | test の予測（旧版との比較） |
+|---|---|---|
+| exp054 linear_trees（Gemma を特徴量に） | 0.40902（exp050 は 0.40910） | exp050 と相関 0.9994、差の RMS 0.0121、平均 2.4118（旧 2.4139） |
+| exp054 exp051 方式（最後に混ぜる、重みは 5 fold で決定） | 0.40937 | exp051 と相関 0.9996、差の RMS 0.0138、平均 2.4128（旧 2.4072） |
+
+- exp051 方式の重み：linear_trees 0.678、Gemma 0.345
 
